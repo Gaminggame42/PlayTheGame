@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://51btglyav6cr"]
+
+[ext_resource type="Texture2D" uid="uid://cxbloohlfrtm2" path="res://assets/art/notes.png" id="2_3jaoq"]
+[ext_resource type="Script" uid="uid://liiqnr3fsydw" path="res://scene/app/DossierPhoto/photos.gd" id="2_d4eci"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_os3cw"]
+bg_color = Color(0.7519237, 0.5694707, 5.7756904e-07, 1)
+border_color = Color(0.8676142, 0.7679892, 0.82305497, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+expand_margin_left = 9.0
+expand_margin_top = 31.0
+expand_margin_right = 8.0
+expand_margin_bottom = 4.0
+
+[node name="Note" type="Window" unique_id=612908116 groups=["Page"]]
+oversampling_override = 1.0
+title = "Note"
+initial_position = 2
+size = Vector2i(200, 200)
+min_size = Vector2i(100, 100)
+theme_override_styles/embedded_border = SubResource("StyleBoxFlat_os3cw")
+script = ExtResource("2_d4eci")
+icon = ExtResource("2_3jaoq")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1366696364]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.78878707, 0.71993756, 0.38945797, 1)
+
+[node name="TextEdit" type="TextEdit" parent="." unique_id=219494201]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+placeholder_text = "Écrivez vos notes ici"
+
+[connection signal="close_requested" from="." to="." method="_on_close_requested"]

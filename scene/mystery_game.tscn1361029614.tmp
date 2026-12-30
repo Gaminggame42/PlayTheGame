@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://bgqb726m5er1y"]
+
+[ext_resource type="PackedScene" uid="uid://bwagser1c7ju1" path="res://scene/game_menu.tscn" id="1_lqwap"]
+[ext_resource type="PackedScene" uid="uid://digl8hlampg0u" path="res://scene/ParametreMenu.tscn" id="2_1wlhd"]
+[ext_resource type="PackedScene" uid="uid://cht1dkdk8xwhn" path="res://scene/bureau.tscn" id="2_us0ma"]
+[ext_resource type="PackedScene" uid="uid://brpnq64xm2svc" path="res://scene/credits.tscn" id="3_us0ma"]
+
+[node name="MysteryGame" type="Node" unique_id=796003610]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1621452916]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -1.0
+offset_bottom = 34.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="GameMenu" parent="." unique_id=310989795 instance=ExtResource("1_lqwap")]
+Bureau = ExtResource("2_us0ma")
+
+[node name="ParametreMenu" parent="." unique_id=2024272106 instance=ExtResource("2_1wlhd")]
+visible = false
+
+[node name="Credits" parent="." unique_id=537997278 instance=ExtResource("3_us0ma")]
+visible = false

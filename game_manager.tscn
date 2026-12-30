@@ -1,0 +1,123 @@
+[gd_scene format=3 uid="uid://d1vrtf3mw5s7s"]
+
+[ext_resource type="PackedScene" uid="uid://cht1dkdk8xwhn" path="res://scene/Bureau/bureau.tscn" id="1_70yv6"]
+[ext_resource type="Script" uid="uid://dejjk3xun43hs" path="res://game_manager.gd" id="1_vk86k"]
+[ext_resource type="Script" uid="uid://d28dsl4tukv8t" path="res://scene/Batterie/batterie.gd" id="2_o2178"]
+[ext_resource type="Texture2D" uid="uid://dpmrqnnq73mbf" path="res://scene/Batterie/art/battery_full.svg" id="2_smx3j"]
+[ext_resource type="Script" uid="uid://carif5trgsl8l" path="res://scene/Bureau/Script/barre_tache.gd" id="5_shwjl"]
+[ext_resource type="PackedScene" uid="uid://caujb5iiwjxlf" path="res://scene/Bureau/Fenetre.tscn" id="6_shwjl"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o2178"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0, 0.86731803, 0.29849356, 0.4)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+corner_detail = 6
+
+[sub_resource type="Gradient" id="Gradient_shwjl"]
+offsets = PackedFloat32Array(0, 0.12686567, 0.9328358)
+colors = PackedColorArray(1, 1, 1, 0, 1.4439226e-07, 0.39688918, 0.22083274, 0.6901961, 3.1766297e-06, 0.68298316, 0.64886516, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_67rph"]
+gradient = SubResource("Gradient_shwjl")
+fill_from = Vector2(0.116161615, 0.18686868)
+fill_to = Vector2(0.0959596, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rrswh"]
+texture = SubResource("GradientTexture2D_67rph")
+
+[node name="GameManager" type="Node" unique_id=407616275]
+script = ExtResource("1_vk86k")
+
+[node name="Bureau" parent="." unique_id=1904810111 instance=ExtResource("1_70yv6")]
+
+[node name="Ui" type="CanvasLayer" parent="." unique_id=1821135617]
+layer = 10000
+
+[node name="Batterie" type="HBoxContainer" parent="Ui" unique_id=2023818752]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 27.0
+grow_horizontal = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+alignment = 2
+script = ExtResource("2_o2178")
+
+[node name="TextureRect" type="TextureRect" parent="Ui/Batterie" unique_id=2074130376]
+layout_mode = 2
+texture = ExtResource("2_smx3j")
+expand_mode = 2
+
+[node name="ProgressBar" type="ProgressBar" parent="Ui/Batterie" unique_id=947895112]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_styles/fill = SubResource("StyleBoxFlat_o2178")
+step = 1.0
+value = 100.0
+
+[node name="TimerBatterie" type="Timer" parent="Ui/Batterie" unique_id=735134412]
+wait_time = 100.0
+one_shot = true
+autostart = true
+
+[node name="BarreTache" type="Panel" parent="Ui" unique_id=2016053694]
+unique_name_in_owner = true
+z_index = 5
+custom_minimum_size = Vector2(0, 70)
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxTexture_rrswh")
+script = ExtResource("5_shwjl")
+fenetre = ExtResource("6_shwjl")
+
+[node name="MarginContainer" type="MarginContainer" parent="Ui/BarreTache" unique_id=748710204]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 32.0
+offset_top = -53.0
+offset_right = -40.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Ui/BarreTache/MarginContainer" unique_id=1737675606]
+z_index = 10
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_constants/separation = -10
+alignment = 1
+
+[node name="HideTask" type="Button" parent="Ui" unique_id=1015581211]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -115.0
+offset_top = -31.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "Hide Task Bar"
+
+[node name="QuitGame" type="Button" parent="Ui" unique_id=2065632242]
+offset_right = 8.0
+offset_bottom = 8.0
+text = "Quit Game"
+
+[connection signal="child_entered_tree" from="." to="." method="_on_child_entered_tree"]
+[connection signal="child_exiting_tree" from="." to="." method="_on_child_exiting_tree"]
+[connection signal="timeout" from="Ui/Batterie/TimerBatterie" to="." method="_on_timer_batterie_timeout"]
+[connection signal="pressed" from="Ui/HideTask" to="." method="_on_hide_task_pressed"]
+[connection signal="pressed" from="Ui/QuitGame" to="." method="_on_quit_game_pressed"]

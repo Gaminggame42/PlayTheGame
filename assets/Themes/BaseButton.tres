@@ -1,0 +1,63 @@
+[gd_resource type="Theme" format=3 uid="uid://b2sfyuhklv4g2"]
+
+[ext_resource type="FontFile" uid="uid://d33ifptx70gmg" path="res://assets/font/DynaPuff-Regular.ttf" id="1_bd0qd"]
+[ext_resource type="Texture2D" uid="uid://db5882jo1wury" path="res://addons/at-icons/node/aperture.svg" id="2_6tay2"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tonyu"]
+bg_color = Color(4.764944e-06, 0.7106561, 0.47113365, 0.47058824)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0, 0, 0, 1)
+border_blend = true
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6tay2"]
+bg_color = Color(2.189949e-06, 0.39892522, 0.25029325, 1)
+border_width_left = 7
+border_width_top = 7
+border_width_right = 7
+border_width_bottom = 7
+border_color = Color(6.016344e-08, 0.37846398, 0.14484817, 1)
+border_blend = true
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+corner_detail = 7
+shadow_size = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1ff8q"]
+bg_color = Color(6.738305e-07, 0.61444455, 0.3974005, 1)
+border_width_left = 7
+border_width_top = 7
+border_width_right = 7
+border_width_bottom = 7
+border_color = Color(6.016344e-08, 0.37846398, 0.14484817, 1)
+border_blend = true
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+corner_detail = 7
+shadow_size = 6
+
+[resource]
+Button/colors/font_color = Color(0, 0, 0, 1)
+Button/colors/font_disabled_color = Color(0, 0, 0, 0.5019608)
+Button/colors/font_hover_color = Color(0, 0.64196974, 0.3546545, 1)
+Button/colors/font_outline_color = Color(1, 1, 1, 1)
+Button/colors/font_pressed_color = Color(0, 0.6431373, 0.3529412, 1)
+Button/constants/align_to_largest_stylebox = 1
+Button/constants/outline_size = 9
+Button/font_sizes/font_size = 27
+Button/fonts/font = ExtResource("1_bd0qd")
+Button/icons/icon = ExtResource("2_6tay2")
+Button/styles/disabled = SubResource("StyleBoxFlat_tonyu")
+Button/styles/hover = SubResource("StyleBoxFlat_6tay2")
+Button/styles/normal = SubResource("StyleBoxFlat_1ff8q")
+Button/styles/pressed = SubResource("StyleBoxFlat_6tay2")

@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://gqwb40gphxn6"]
+
+[ext_resource type="Script" uid="uid://tqgk64cqu8ww" path="res://Global/sound_global.gd" id="1_8jdib"]
+
+[sub_resource type="AudioStreamPolyphonic" id="AudioStreamPolyphonic_ovuml"]
+
+[node name="SoundGlobal" type="AudioStreamPlayer" unique_id=833018506]
+stream = SubResource("AudioStreamPolyphonic_ovuml")
+script = ExtResource("1_8jdib")

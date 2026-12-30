@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://qb4car4c0bvl"]
+
+[ext_resource type="Script" uid="uid://vqs0krly4kqp" path="res://dash_dot.gd" id="1_q87n0"]
+[ext_resource type="Shader" uid="uid://dkom5aq7yhqc8" path="res://scene/app/ParcoursGame/EndCrystal.gdshader" id="2_b1dnf"]
+[ext_resource type="Texture2D" uid="uid://dc3wmr43kthxa" path="res://scene/app/ParcoursGame/note.png" id="3_rkay8"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_a5m6l"]
+radius = 24.738634
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tqwv0"]
+shader = ExtResource("2_b1dnf")
+shader_parameter/force = 0.0750000035625
+shader_parameter/frequence = 24.69200112537
+shader_parameter/vitesse = 18.742000890245
+shader_parameter/alpha = 1.0
+shader_parameter/color = Color(0, 1.2847424, 1.316615, 1)
+
+[sub_resource type="Gradient" id="Gradient_sg85x"]
+offsets = PackedFloat32Array(0.5180723, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_nfr70"]
+gradient = SubResource("Gradient_sg85x")
+fill = 1
+fill_from = Vector2(0.5217391, 0.49565217)
+fill_to = Vector2(0.9, 0.16086957)
+
+[node name="DashDot" type="Area2D" unique_id=575507141]
+script = ExtResource("1_q87n0")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1566006929]
+shape = SubResource("CircleShape2D_a5m6l")
+
+[node name="Note" type="Sprite2D" parent="." unique_id=882538261]
+material = SubResource("ShaderMaterial_tqwv0")
+position = Vector2(-2.503395e-06, 0.999997)
+scale = Vector2(0.082, 0.067)
+texture = ExtResource("3_rkay8")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1554688350]
+color = Color(0, 0.7552339, 0.9350684, 1)
+energy = 2.64
+shadow_enabled = true
+shadow_filter = 1
+texture = SubResource("GradientTexture2D_nfr70")
+texture_scale = 5.67
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

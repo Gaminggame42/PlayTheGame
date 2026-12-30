@@ -1,0 +1,60 @@
+[gd_scene format=4 uid="uid://bbrt8dwv8eeyk"]
+
+[ext_resource type="Texture2D" uid="uid://bq0fwbh5061vd" path="res://scene/app/ParcoursGame/SpriteSheet.png" id="1_wnfv4"]
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_4bvel"]
+polygon = PackedVector2Array(-156.92146, -160.05989, 160.05988, -156.92146, 156.92145, 156.92145, -150.6446, 163.1983)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_ffo4p"]
+polygon = PackedVector2Array(-188.5, -116.12189, -128.6756, -160.05989, 116.12189, -160.05989, 188.5, -125.53717, 188.5, 141.22931, 160.05988, 188.5, -156.92145, 188.5, -188.5, 150.64459)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_qy4ji"]
+light_mode = 1
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_qy4ji"]
+polygon = PackedVector2Array(-163.1983, -163.19833, -141.22931, -188.5, 150.64462, -188.5, 163.19833, -169.47519, 188.5, -144.36775, 188.5, 134.95244, 169.47519, 166.33673, 147.5062, 188.5, -138.09088, 188.5, -169.47516, 160.05988, -188.5, 122.39875, -188.5, -134.95245)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_i3u80"]
+polygon = PackedVector2Array(-163.1983, -163.19833, -141.22931, -188.5, 150.64462, -188.5, 163.19833, -169.47519, 188.5, -144.36775, 188.5, 134.95244, 169.47519, 166.33673, 147.5062, 188.5, -138.09088, 188.5, -169.47516, 160.05988, -188.5, 122.39875, -188.5, -134.95245)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_w5m0j"]
+polygon = PackedVector2Array(-163.1983, -163.19833, -141.22931, -188.5, 150.64462, -188.5, 163.19833, -169.47519, 188.5, -144.36775, 188.5, 134.95244, 169.47519, 166.33673, 147.5062, 188.5, -138.09088, 188.5, -169.47516, 160.05988, -188.5, 122.39875, -188.5, -134.95245)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_6s4gf"]
+polygon = PackedVector2Array(-163.1983, -163.19833, -141.22931, -188.5, 150.64462, -188.5, 163.19833, -169.47519, 188.5, -144.36775, 188.5, 134.95244, 169.47519, 166.33673, 147.5062, 188.5, -138.09088, 188.5, -169.47516, 160.05988, -188.5, 122.39875, -188.5, -134.95245)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ll0ou"]
+texture = ExtResource("1_wnfv4")
+texture_region_size = Vector2i(377, 377)
+1:0/0 = 0
+1:0/0/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_ffo4p")
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-188.5, -188.5, 188.5, -188.5, 188.5, 188.5, -188.5, 188.5)
+2:0/0 = 0
+2:0/0/material = SubResource("CanvasItemMaterial_qy4ji")
+2:0/0/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_qy4ji")
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-188.5, -188.5, 188.5, -188.5, 188.5, 188.5, -188.5, 188.5)
+3:0/0 = 0
+3:0/0/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_i3u80")
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-188.5, -188.5, 188.5, -188.5, 188.5, 188.5, -188.5, 188.5)
+4:0/0 = 0
+4:0/0/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_w5m0j")
+4:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-188.5, -188.5, 188.5, -188.5, 188.5, 188.5, -188.5, 188.5)
+5:0/0 = 0
+5:0/0/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_6s4gf")
+5:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-188.5, -188.5, 188.5, -188.5, 188.5, 188.5, -188.5, 188.5)
+0:0/0 = 0
+0:0/0/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_4bvel")
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-188.5, -188.5, 188.5, -188.5, 188.5, 188.5, -188.5, 188.5)
+
+[sub_resource type="TileSet" id="TileSet_ovuml"]
+tile_size = Vector2i(377, 377)
+occlusion_layer_0/light_mask = 1
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_ll0ou")
+
+[node name="TileMapLayer" type="TileMapLayer" unique_id=1966182018]
+modulate = Color(2.5032542, 2.5032542, 2.5032542, 1)
+z_index = 2
+scale = Vector2(0.13, 0.13)
+tile_map_data = PackedByteArray("AAAAAAEAAAABAAAAAAABAAEAAAABAAAAAAACAAEAAAABAAAAAAD//wEAAAABAAAAAAADAAEAAAABAAAAAAD//wIAAAAAAAAAAAAAAAIAAAAAAAAAAAABAAIAAAAAAAAAAAACAAIAAAAAAAAAAAADAAIAAAAAAAAAAAD//wMAAAAAAAAAAAAAAAMAAAAAAAAAAAABAAMAAAAAAAAAAAACAAMAAAAAAAAAAAADAAMAAAAAAAAAAAAGAAMAAAAAAAAAAAAGAAIAAAAAAAAAAAAGAAEAAAAAAAAAAAAGAAAAAAAAAAAAAAAGAP//AAABAAAAAAAHAP//AAABAAAAAAAHAAAAAAAAAAAAAAAHAAEAAAAAAAAAAAAHAAIAAAAAAAAAAAAHAAMAAAAAAAAAAAAKAP//AAABAAAAAAALAP//AAABAAAAAAAKAAAAAAAAAAAAAAALAAAAAAAAAAAAAAALAAEAAAAAAAAAAAAKAAEAAAAAAAAAAAAKAAIAAAAAAAAAAAALAAIAAAAAAAAAAAALAAMAAAAAAAAAAAAKAAMAAAAAAAAAAAAOAAEAAAAAAAAAAAAOAAIAAAAAAAAAAAAOAAMAAAAAAAAAAAAPAAMAAAAAAAAAAAAQAAMAAAAAAAAAAAARAAMAAAAAAAAAAAASAAMAAAAAAAAAAAATAAMAAAAAAAAAAAAUAAMAAAAAAAAAAAAUAAIAAAAAAAAAAAAUAAEAAAAAAAAAAAATAAEAAAAAAAAAAAASAAEAAAAAAAAAAAARAAEAAAAAAAAAAAAQAAEAAAAAAAAAAAAPAAEAAAAAAAAAAAAPAAIAAAAAAAAAAAAQAAIAAAAAAAAAAAARAAIAAAAAAAAAAAASAAIAAAAAAAAAAAATAAIAAAAAAAAAAAAOAAAAAAABAAAAAAAPAAAAAAABAAAAAAAQAAAAAAABAAAAAAARAAAAAAABAAAAAAASAAAAAAABAAAAAAATAAAAAAABAAAAAAAUAAAAAAABAAAAAAA=")
+tile_set = SubResource("TileSet_ovuml")

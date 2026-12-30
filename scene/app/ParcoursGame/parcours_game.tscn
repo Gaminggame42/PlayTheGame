@@ -1,0 +1,134 @@
+[gd_scene format=3 uid="uid://egewwnqurmrp"]
+
+[ext_resource type="Script" uid="uid://cugi168xr8rby" path="res://scene/app/ParcoursGame/parcours_game.gd" id="1_k71wo"]
+[ext_resource type="LabelSettings" uid="uid://bf0kmldu84p2f" path="res://assets/Themes/TitleLabel.tres" id="1_ojqw2"]
+[ext_resource type="Texture2D" uid="uid://cd6qk4osad01c" path="res://assets/art/icon.svg" id="2_sj4nf"]
+[ext_resource type="PackedScene" uid="uid://dwyav31h7wi65" path="res://scene/app/ParcoursGame/Levels/level_1.tscn" id="3_ll0ou"]
+[ext_resource type="Theme" uid="uid://b2sfyuhklv4g2" path="res://assets/Themes/BaseButton.tres" id="4_sj4nf"]
+[ext_resource type="Script" uid="uid://b3fhv1y7cap6b" path="res://scene/app/ParcoursGame/fall_zone.gd" id="6_fdtib"]
+
+[sub_resource type="Gradient" id="Gradient_ehpta"]
+offsets = PackedFloat32Array(0, 0.40963855, 1)
+colors = PackedColorArray(0, 0.77969617, 0.56613153, 1, 0, 0.74772793, 0.82096654, 0.5903615, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_hafrb"]
+gradient = SubResource("Gradient_ehpta")
+width = 327
+height = 20
+
+[sub_resource type="Curve" id="Curve_g8l2m"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.4256757, 0.9887641), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_ehpta"]
+curve = SubResource("Curve_g8l2m")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ovuml"]
+particle_flag_disable_z = true
+emission_shape_scale = Vector3(1, -1, 1)
+emission_shape = 3
+emission_box_extents = Vector3(800, 100, 1)
+angle_min = 220.00002
+angle_max = 220.00002
+direction = Vector3(3, -2, 0)
+spread = 0.0
+initial_velocity_min = 463.59998
+initial_velocity_max = 571.29
+gravity = Vector3(0, 0, 0)
+color = Color(18.892157, 18.892157, 18.892157, 1)
+alpha_curve = SubResource("CurveTexture_ehpta")
+
+[sub_resource type="Gradient" id="Gradient_ll0ou"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_fdtib"]
+gradient = SubResource("Gradient_ll0ou")
+
+[sub_resource type="Environment" id="Environment_ovuml"]
+background_mode = 3
+glow_enabled = true
+glow_intensity = 3.69
+glow_strength = 1.17
+glow_bloom = 0.12
+adjustment_enabled = true
+adjustment_brightness = 1.04
+adjustment_contrast = 1.175
+adjustment_saturation = 1.04
+adjustment_color_correction = SubResource("GradientTexture2D_fdtib")
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_ovuml"]
+
+[node name="ParcoursGame" type="Node" unique_id=2098592656 groups=["Page"]]
+script = ExtResource("1_k71wo")
+icon = ExtResource("2_sj4nf")
+LEVEL = Array[String](["res://scene/app/ParcoursGame/Levels/level_1.tscn", "res://scene/app/ParcoursGame/Levels/level_2.tscn", "res://scene/app/ParcoursGame/Levels/level_3.tscn"])
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=97066224]
+light_mask = 2
+z_index = 1
+position = Vector2(72, 777)
+texture = SubResource("GradientTexture2D_hafrb")
+lifetime = 2.5
+visibility_rect = Rect2(-28.92, -100, 228.23, -468.465)
+process_material = SubResource("ParticleProcessMaterial_ovuml")
+
+[node name="Level1" parent="." unique_id=1271850884 instance=ExtResource("3_ll0ou")]
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1292633776]
+color = Color(0.06879827, 0.06879828, 0.06879828, 1)
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1037006290]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="UI" type="Control" parent="." unique_id=1005725922]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="UI" unique_id=288029492]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 23.0
+grow_horizontal = 2
+text = "Parcours Game"
+label_settings = ExtResource("1_ojqw2")
+horizontal_alignment = 1
+
+[node name="Play" type="Button" parent="UI" unique_id=947791600]
+custom_minimum_size = Vector2(200, 100)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -4.0
+offset_top = -4.0
+offset_right = 4.0
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("4_sj4nf")
+text = "Play Game"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=996077021]
+environment = SubResource("Environment_ovuml")
+
+[node name="FallZone" type="Area2D" parent="." unique_id=2055814774]
+position = Vector2(0, 641)
+script = ExtResource("6_fdtib")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FallZone" unique_id=66415680]
+shape = SubResource("WorldBoundaryShape2D_ovuml")
+
+[connection signal="pressed" from="UI/Play" to="." method="_on_play_pressed"]
+[connection signal="body_entered" from="FallZone" to="FallZone" method="_on_body_entered"]

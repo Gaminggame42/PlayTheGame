@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://cht1dkdk8xwhn"]
+
+[ext_resource type="Script" uid="uid://btxdfni6uo4t" path="res://scene/Bureau/Script/bureau.gd" id="1_h5qq3"]
+[ext_resource type="Texture2D" uid="uid://myb5sa3r52w4" path="res://assets/art/WallPaper.jpg" id="2_pback"]
+[ext_resource type="Texture2D" uid="uid://sc0sx5yiwumk" path="res://assets/art/mobile-app-7460205_1280.png" id="4_hwho0"]
+[ext_resource type="Texture2D" uid="uid://dtslnxbojuede" path="res://assets/art/MysteryGameIcon.png" id="4_pback"]
+[ext_resource type="Texture2D" uid="uid://cxbloohlfrtm2" path="res://assets/art/notes.png" id="5_pback"]
+[ext_resource type="PackedScene" uid="uid://co3agwre45arh" path="res://app.tscn" id="7_j30rc"]
+[ext_resource type="Texture2D" uid="uid://c71v0l36h7325" path="res://scene/app/ParcoursGame/player.png" id="7_rq4ts"]
+[ext_resource type="Texture2D" uid="uid://bao1ln8yj345j" path="res://BureauAssets/Dossier.png" id="8_rq4ts"]
+
+[node name="Bureau" type="Control" unique_id=1904810111]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_h5qq3")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1507369264]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_pback")
+expand_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1377574897]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 62.0
+offset_top = 73.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GridContainer" type="GridContainer" parent="MarginContainer" unique_id=729142572]
+layout_mode = 2
+theme_override_constants/h_separation = 18
+columns = 3
+
+[node name="Dossier" parent="MarginContainer/GridContainer" unique_id=1053222049 instance=ExtResource("7_j30rc")]
+layout_mode = 2
+texture = ExtResource("8_rq4ts")
+Scene = "res://dossier.tscn"
+App_name = "Dossier"
+
+[node name="Mystery Game" parent="MarginContainer/GridContainer" unique_id=1942587905 instance=ExtResource("7_j30rc")]
+layout_mode = 2
+texture = ExtResource("4_pback")
+Scene = "res://scene/app/MysteryGame/mystery_game.tscn"
+App_name = "Mystery Game"
+
+[node name="Notes" parent="MarginContainer/GridContainer" unique_id=1953560691 instance=ExtResource("7_j30rc")]
+layout_mode = 2
+texture = ExtResource("5_pback")
+Scene = "res://scene/app/Notes/note.tscn"
+App_name = "Notes"
+
+[node name="Parcours" parent="MarginContainer/GridContainer" unique_id=77900211 instance=ExtResource("7_j30rc")]
+layout_mode = 2
+texture = ExtResource("7_rq4ts")
+Scene = "res://scene/app/ParcoursGame/parcours_game.tscn"
+App_name = "Parcours"
+
+[node name="Photos" parent="MarginContainer/GridContainer" unique_id=515611865 instance=ExtResource("7_j30rc")]
+layout_mode = 2
+texture = ExtResource("4_hwho0")
+Scene = "res://scene/app/DossierPhoto/photos.tscn"
+App_name = "Photos"

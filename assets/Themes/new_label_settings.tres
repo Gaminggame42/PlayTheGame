@@ -1,0 +1,8 @@
+[gd_resource type="LabelSettings" format=3 uid="uid://bjiwqvm2x11uh"]
+
+[ext_resource type="FontFile" uid="uid://d33ifptx70gmg" path="res://assets/font/DynaPuff-Regular.ttf" id="1_aeh8r"]
+
+[resource]
+font = ExtResource("1_aeh8r")
+outline_size = 3
+outline_color = Color(0, 0, 0, 1)

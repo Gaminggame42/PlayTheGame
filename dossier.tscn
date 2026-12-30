@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://dthck5a3as7yq"]
+
+[ext_resource type="FontFile" uid="uid://d33ifptx70gmg" path="res://assets/font/DynaPuff-Regular.ttf" id="1_2w3h4"]
+[ext_resource type="Script" uid="uid://bjr2s573k7mc4" path="res://dossier.gd" id="2_gw086"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_twwtg"]
+content_margin_left = 10.0
+content_margin_top = 28.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+bg_color = Color(1.732707e-06, 0.5309604, 0.40659007, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+expand_margin_left = 8.0
+expand_margin_top = 32.0
+expand_margin_right = 8.0
+expand_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g00x0"]
+bg_color = Color(4.235506e-06, 0.68672717, 0.6859971, 1)
+
+[sub_resource type="Theme" id="Theme_an22h"]
+Window/font_sizes/title_font_size = 19
+Window/fonts/title_font = ExtResource("1_2w3h4")
+Window/styles/embedded_border = SubResource("StyleBoxFlat_twwtg")
+Window/styles/embedded_unfocused_border = SubResource("StyleBoxFlat_g00x0")
+
+[node name="Dossier" type="Window" unique_id=612908116 groups=["Page"]]
+oversampling_override = 1.0
+title = "Dossier"
+initial_position = 2
+size = Vector2i(500, 500)
+min_size = Vector2i(100, 100)
+theme = SubResource("Theme_an22h")
+script = ExtResource("2_gw086")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1366696364]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.27469552, 0.650935, 0.6703424, 1)
+
+[connection signal="close_requested" from="." to="." method="_on_close_requested"]

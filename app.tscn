@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://co3agwre45arh"]
+
+[ext_resource type="Script" uid="uid://bx35fuq2m1l3t" path="res://scene/Bureau/App.gd" id="1_i4801"]
+[ext_resource type="Theme" uid="uid://b2sfyuhklv4g2" path="res://assets/Themes/BaseButton.tres" id="2_d7sxu"]
+[ext_resource type="Texture2D" uid="uid://bao1ln8yj345j" path="res://BureauAssets/Dossier.png" id="3_i4801"]
+[ext_resource type="FontFile" uid="uid://d33ifptx70gmg" path="res://assets/font/DynaPuff-Regular.ttf" id="4_d7sxu"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_rq4ts"]
+font = ExtResource("4_d7sxu")
+font_size = 10
+font_color = Color(0.9531365, 0.7816079, 1, 1)
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+
+[node name="App" type="VBoxContainer" unique_id=1053222049]
+script = ExtResource("1_i4801")
+
+[node name="LogoButton" type="TextureButton" parent="." unique_id=528214550]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+theme = ExtResource("2_d7sxu")
+texture_normal = ExtResource("3_i4801")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="." unique_id=1539848988]
+custom_maximum_size = Vector2(60, -1)
+layout_mode = 2
+text = "DEFAULT"
+label_settings = SubResource("LabelSettings_rq4ts")
+horizontal_alignment = 1
+
+[connection signal="pressed" from="LogoButton" to="." method="_on_logo_button_pressed"]

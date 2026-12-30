@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://bs7bdft2eff7y"]
+
+[ext_resource type="Texture2D" uid="uid://cgpd7shvn0vlh" path="res://assets/art/clef.png" id="1_7sg6r"]
+[ext_resource type="Script" uid="uid://lvetjhqlu508" path="res://scene/app/MysteryGame/Opening/intro.gd" id="1_augv7"]
+[ext_resource type="LabelSettings" uid="uid://bf0kmldu84p2f" path="res://assets/Themes/TitleLabel.tres" id="2_txq06"]
+
+[node name="Intro" type="Control" unique_id=918881765]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_augv7")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1817859013]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1472394170]
+custom_maximum_size = Vector2(400, 300)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -420.0
+offset_top = -259.5
+offset_right = 420.0
+offset_bottom = 259.5
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_7sg6r")
+
+[node name="Title" type="Label" parent="." unique_id=2135853214]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -275.0
+offset_top = -159.0
+offset_right = 275.0
+offset_bottom = -38.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Key Studio"
+label_settings = ExtResource("2_txq06")
+horizontal_alignment = 1
+
+[node name="Timer" type="Timer" parent="." unique_id=762538925]
+wait_time = 3.0
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

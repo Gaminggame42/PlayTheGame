@@ -1,0 +1,413 @@
+[gd_scene format=3 uid="uid://bgqb726m5er1y"]
+
+[ext_resource type="Script" uid="uid://cgigclb3rim3f" path="res://scene/app/MysteryGame/Script/control.gd" id="1_67ngq"]
+[ext_resource type="Script" uid="uid://ci4lt3hw2ua32" path="res://scene/app/MysteryGame/Script/mystery_game.gd" id="1_qlini"]
+[ext_resource type="LabelSettings" uid="uid://bf0kmldu84p2f" path="res://assets/Themes/TitleLabel.tres" id="2_8sgly"]
+[ext_resource type="Texture2D" uid="uid://dtslnxbojuede" path="res://assets/art/MysteryGameIcon.png" id="2_67ngq"]
+[ext_resource type="Theme" uid="uid://b2sfyuhklv4g2" path="res://assets/Themes/BaseButton.tres" id="3_4nqdb"]
+[ext_resource type="Script" uid="uid://dxmxuog0oyira" path="res://scene/app/MysteryGame/Script/settings.gd" id="6_px3gj"]
+[ext_resource type="FontFile" uid="uid://d33ifptx70gmg" path="res://assets/font/DynaPuff-Regular.ttf" id="7_j3inh"]
+[ext_resource type="Texture2D" uid="uid://bycsblt2nt2xh" path="res://addons/at-icons/node/cog.svg" id="8_hqgfi"]
+[ext_resource type="Texture2D" uid="uid://2ib05yks88ej" path="res://addons/at-icons/node/speaker.svg" id="9_05nc5"]
+[ext_resource type="Texture2D" uid="uid://cvqomjcmqqthg" path="res://addons/at-icons/node/coins.svg" id="10_l1jc0"]
+[ext_resource type="Texture2D" uid="uid://cmdavt0hhtjv2" path="res://addons/at-icons/node/lock.svg" id="11_ioa0k"]
+[ext_resource type="Texture2D" uid="uid://bfiphosviuieg" path="res://assets/art/tree.svg" id="12_ch7p8"]
+[ext_resource type="Texture2D" uid="uid://cjdfaqxd5dhyy" path="res://addons/at-icons/node/paintbrush.svg" id="13_trtmm"]
+[ext_resource type="Script" uid="uid://buxl2kas4kqj0" path="res://scene/app/MysteryGame/Script/credits.gd" id="14_vj0g5"]
+[ext_resource type="StyleBox" uid="uid://tp82fy3amw1c" path="res://assets/Themes/new_style_box_flat.tres" id="15_ko8i7"]
+[ext_resource type="LabelSettings" uid="uid://bjiwqvm2x11uh" path="res://assets/Themes/new_label_settings.tres" id="16_46rdi"]
+[ext_resource type="PackedScene" uid="uid://bs7bdft2eff7y" path="res://scene/app/MysteryGame/Opening/intro.tscn" id="17_8sgly"]
+[ext_resource type="AudioStream" uid="uid://cqv38waiiavam" path="res://assets/art/climbing theme.mp3" id="18_4nqdb"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tc6tl"]
+bg_color = Color(1.1551381e-06, 0.5392784, 0.3096385, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(4.5724212e-07, 0.3330528, 0.05099581, 1)
+border_blend = true
+corner_radius_top_left = 10
+corner_radius_top_right = 20
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nkug2"]
+bg_color = Color(0, 0, 0, 0.63529414)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3ykye"]
+bg_color = Color(0, 0.8159748, 0.29162663, 0.48235294)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6tay2"]
+bg_color = Color(0, 0.31764707, 0.17254902, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_color = Color(0, 0.33333334, 0.050980393, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 20
+expand_margin_top = 20.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r5drd"]
+bg_color = Color(1.1551381e-06, 0.5392784, 0.3096385, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_color = Color(4.5724212e-07, 0.3330528, 0.05099581, 1)
+border_blend = true
+corner_radius_top_left = 10
+corner_radius_top_right = 20
+expand_margin_top = 20.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k6c6a"]
+bg_color = Color(0, 0.31870234, 0.17367077, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_color = Color(4.5724212e-07, 0.3330528, 0.05099581, 1)
+border_blend = true
+corner_radius_top_left = 10
+corner_radius_top_right = 20
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3j6r5"]
+
+[sub_resource type="Theme" id="Theme_73bk4"]
+default_font = ExtResource("7_j3inh")
+TabContainer/colors/font_outline_color = Color(0, 0, 0, 1)
+TabContainer/colors/font_unselected_color = Color(1, 1, 1, 1)
+TabContainer/colors/icon_unselected_color = Color(0, 0, 0, 1)
+TabContainer/constants/outline_size = 6
+TabContainer/constants/tab_separation = -13
+TabContainer/styles/panel = SubResource("StyleBoxFlat_tc6tl")
+TabContainer/styles/tab_disabled = SubResource("StyleBoxFlat_nkug2")
+TabContainer/styles/tab_focus = SubResource("StyleBoxFlat_3ykye")
+TabContainer/styles/tab_hovered = SubResource("StyleBoxFlat_6tay2")
+TabContainer/styles/tab_selected = SubResource("StyleBoxFlat_r5drd")
+TabContainer/styles/tab_unselected = SubResource("StyleBoxFlat_k6c6a")
+TabContainer/styles/tabbar_background = SubResource("StyleBoxEmpty_3j6r5")
+
+[node name="MysteryGame" type="Node" unique_id=796003610 groups=["Page"]]
+script = ExtResource("1_qlini")
+icon = ExtResource("2_67ngq")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1621452916]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -1.0
+offset_bottom = 34.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="GameMenu" type="Control" parent="." unique_id=310989795]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_67ngq")
+
+[node name="Title" type="Label" parent="GameMenu" unique_id=139533726]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -57.5
+offset_right = 57.5
+offset_bottom = 23.0
+grow_horizontal = 2
+text = "Play the Game ?"
+label_settings = ExtResource("2_8sgly")
+horizontal_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GameMenu" unique_id=1087435065]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Parametre" type="Button" parent="GameMenu/VBoxContainer" unique_id=2098635301]
+custom_minimum_size = Vector2(250, 70)
+layout_mode = 2
+theme = ExtResource("3_4nqdb")
+text = "Parametres"
+
+[node name="Button2" type="Button" parent="GameMenu/VBoxContainer" unique_id=2081984309]
+custom_minimum_size = Vector2(250, 80)
+layout_mode = 2
+theme = ExtResource("3_4nqdb")
+disabled = true
+text = "???"
+
+[node name="Credits" type="Button" parent="GameMenu/VBoxContainer" unique_id=1986511121]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+theme = ExtResource("3_4nqdb")
+text = "Credits"
+
+[node name="QuitGame" type="Button" parent="GameMenu/VBoxContainer" unique_id=425513976]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+theme = ExtResource("3_4nqdb")
+text = "Quit Game"
+
+[node name="ParametreMenu" type="Control" parent="." unique_id=2027492822]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("6_px3gj")
+
+[node name="Title" type="Label" parent="ParametreMenu" unique_id=1890168186]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -57.5
+offset_right = 57.5
+offset_bottom = 23.0
+grow_horizontal = 2
+text = "Parametre"
+label_settings = ExtResource("2_8sgly")
+horizontal_alignment = 1
+
+[node name="ButtonTab" type="TabContainer" parent="ParametreMenu" unique_id=2113001079]
+custom_maximum_size = Vector2(-1, 2000)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -230.5
+offset_top = -171.5
+offset_right = 230.5
+offset_bottom = 171.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_73bk4")
+theme_override_font_sizes/font_size = 23
+current_tab = 2
+tab_0/title = "  Settings  "
+tab_0/icon = ExtResource("8_hqgfi")
+tab_1/title = "  Audio  "
+tab_1/icon = ExtResource("9_05nc5")
+tab_2/title = "  Shop  "
+tab_2/icon = ExtResource("10_l1jc0")
+
+[node name="Settings" type="Control" parent="ParametreMenu/ButtonTab" unique_id=1371793311]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 0
+metadata/_tab_name = "  Settings  "
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ParametreMenu/ButtonTab/Settings" unique_id=34149578]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -22.0
+offset_top = 24.0
+offset_right = 22.0
+offset_bottom = 89.0
+grow_horizontal = 2
+
+[node name="CheckButton" type="CheckButton" parent="ParametreMenu/ButtonTab/Settings/VBoxContainer" unique_id=4891701]
+layout_mode = 2
+text = "Add time to world"
+icon = ExtResource("11_ioa0k")
+
+[node name="CheckButton2" type="CheckButton" parent="ParametreMenu/ButtonTab/Settings/VBoxContainer" unique_id=1590628137]
+layout_mode = 2
+text = "Add physics"
+icon = ExtResource("11_ioa0k")
+
+[node name="CheckButton3" type="CheckButton" parent="ParametreMenu/ButtonTab/Settings/VBoxContainer" unique_id=1994916269]
+layout_mode = 2
+text = "Playable character"
+icon = ExtResource("11_ioa0k")
+
+[node name="CheckButton4" type="CheckButton" parent="ParametreMenu/ButtonTab/Settings/VBoxContainer" unique_id=790668919]
+layout_mode = 2
+text = "A new clue"
+icon = ExtResource("11_ioa0k")
+
+[node name="Audio" type="Control" parent="ParametreMenu/ButtonTab" unique_id=261410066]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+metadata/_tab_name = "  Audio  "
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ParametreMenu/ButtonTab/Audio" unique_id=1075239290]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -22.0
+offset_top = 24.0
+offset_right = 22.0
+offset_bottom = 89.0
+grow_horizontal = 2
+
+[node name="CheckButton" type="CheckButton" parent="ParametreMenu/ButtonTab/Audio/VBoxContainer" unique_id=359891196]
+layout_mode = 2
+text = "Music"
+
+[node name="CheckButton2" type="CheckButton" parent="ParametreMenu/ButtonTab/Audio/VBoxContainer" unique_id=51106404]
+layout_mode = 2
+text = "Pick coin"
+
+[node name="Shop" type="Control" parent="ParametreMenu/ButtonTab" unique_id=1887692386]
+layout_mode = 2
+metadata/_tab_index = 2
+metadata/_tab_name = "  Shop  "
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ParametreMenu/ButtonTab/Shop" unique_id=5716060]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -22.0
+offset_top = 24.0
+offset_right = 22.0
+offset_bottom = 89.0
+grow_horizontal = 2
+
+[node name="OptionButton" type="OptionButton" parent="ParametreMenu/ButtonTab/Shop/VBoxContainer" unique_id=794011599]
+layout_mode = 2
+selected = 0
+item_count = 5
+popup/item_0/text = "Fruits"
+popup/item_0/icon = ExtResource("12_ch7p8")
+popup/item_0/id = 0
+popup/item_1/text = "John"
+popup/item_1/id = 1
+popup/item_2/text = "Guy"
+popup/item_2/id = 2
+popup/item_3/text = "Criss"
+popup/item_3/id = 3
+popup/item_4/text = "Le grinch"
+popup/item_4/id = 4
+
+[node name="LinkButton" type="LinkButton" parent="ParametreMenu/ButtonTab/Shop/VBoxContainer" unique_id=1877452748]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.41096666, 0.8712197, 1, 1)
+text = "->Godot Link"
+uri = "https://godotengine.org/fr/"
+
+[node name="ColorPickerButton" type="ColorPickerButton" parent="ParametreMenu/ButtonTab/Shop/VBoxContainer" unique_id=831016906]
+layout_mode = 2
+text = "ulikuj"
+icon = ExtResource("13_trtmm")
+flat = true
+color = Color(1, 1, 1, 1)
+edit_alpha = false
+edit_intensity = false
+
+[node name="TextEdit" type="TextEdit" parent="ParametreMenu/ButtonTab/Shop/VBoxContainer" unique_id=632767854]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+placeholder_text = "Écrit ton texte ici"
+
+[node name="Back" type="Button" parent="ParametreMenu" unique_id=607751940]
+layout_mode = 0
+offset_right = 100.0
+offset_bottom = 70.0
+theme = ExtResource("3_4nqdb")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("7_j3inh")
+theme_override_font_sizes/font_size = 23
+text = "Back"
+
+[node name="Credits" type="Control" parent="." unique_id=1193550692]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("14_vj0g5")
+
+[node name="Title" type="Label" parent="Credits" unique_id=466126681]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -57.5
+offset_right = 57.5
+offset_bottom = 23.0
+grow_horizontal = 2
+text = "Credits"
+label_settings = ExtResource("2_8sgly")
+horizontal_alignment = 1
+
+[node name="Panel" type="Panel" parent="Credits" unique_id=1068018517]
+custom_minimum_size = Vector2(600, 350)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = ExtResource("15_ko8i7")
+
+[node name="Label" type="Label" parent="Credits/Panel" unique_id=1880872379]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Mon message est-il partit?
+
+Tente t'il l'imposible?
+
+Se démarque t'il des autres?
+
+Tombe t'il dans l'oublie"
+label_settings = ExtResource("16_46rdi")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Back" type="Button" parent="Credits" unique_id=130360237]
+layout_mode = 0
+offset_right = 100.0
+offset_bottom = 70.0
+theme = ExtResource("3_4nqdb")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("7_j3inh")
+theme_override_font_sizes/font_size = 23
+text = "Back"
+
+[node name="Intro" parent="." unique_id=918881765 instance=ExtResource("17_8sgly")]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=656570268]
+stream = ExtResource("18_4nqdb")
+autoplay = true
+
+[connection signal="visibility_changed" from="GameMenu" to="GameMenu" method="_on_visibility_changed"]
+[connection signal="pressed" from="GameMenu/VBoxContainer/Parametre" to="GameMenu" method="_on_parametre_pressed"]
+[connection signal="pressed" from="GameMenu/VBoxContainer/Credits" to="GameMenu" method="_on_credits_pressed"]
+[connection signal="pressed" from="GameMenu/VBoxContainer/QuitGame" to="GameMenu" method="_on_quit_game_pressed"]
+[connection signal="visibility_changed" from="ParametreMenu" to="ParametreMenu" method="_on_visibility_changed"]
+[connection signal="color_changed" from="ParametreMenu/ButtonTab/Shop/VBoxContainer/ColorPickerButton" to="ParametreMenu" method="_on_color_picker_button_color_changed"]
+[connection signal="pressed" from="ParametreMenu/Back" to="ParametreMenu" method="_on_back_pressed"]
+[connection signal="visibility_changed" from="Credits" to="Credits" method="_on_visibility_changed"]
+[connection signal="pressed" from="Credits/Back" to="Credits" method="_on_back_pressed"]
