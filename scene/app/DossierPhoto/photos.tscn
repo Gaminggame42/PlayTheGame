@@ -202,7 +202,7 @@ grow_vertical = 2
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1552349534]
 stream = ExtResource("5_cxlau")
-volume_db = -5.474
+volume_db = -37.86
 autoplay = true
 parameters/looping = true
 
