@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cgwnge10o8rqu"]
+
+[ext_resource type="Shader" uid="uid://dkom5aq7yhqc8" path="res://scene/app/ParcoursGame/EndCrystal.gdshader" id="1_qeo77"]
+
+[resource]
+shader = ExtResource("1_qeo77")
+shader_parameter/force = 0.1690000080275
+shader_parameter/frequence = 4.499000166202499
+shader_parameter/vitesse = 7.86400037354
+shader_parameter/alpha = 1.0
+shader_parameter/color = Color(0.8453095, 0.63447595, 0.841963, 1)
+shader_parameter/uv_change = Vector2(1.62, 1.8)
+shader_parameter/offset = Vector2(-0.29, -0.36)

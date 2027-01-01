@@ -18,9 +18,13 @@ var coyote_timer := 0.0
 var jump_buffer_timer := 0.0
 var wall_jump := false
 @export var tile_map: TileMapLayer
+@export var line : PackedScene
+var line_instance : Line2D
 var spawn : Vector2
 
 func _ready() -> void:
+	line_instance = line.instantiate()
+	get_parent().add_child.call_deferred(line_instance)
 	spawn = global_position
 
 func teleport() -> void:
@@ -90,3 +94,10 @@ func wall_check() -> void:
 
 func jump() -> void:
 	velocity.y = -500
+
+var max_point : int = 30
+
+func _on_timer_timeout() -> void:
+	line_instance.add_point(global_position)
+	if line_instance.points.size() > max_point:
+		line_instance.remove_point(0)

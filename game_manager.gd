@@ -1,7 +1,10 @@
 extends Node
 
 @onready var BarreTache = %BarreTache
+@export var start : AudioStreamMP3
 
+func _ready() -> void:
+	SoundGlobal.jouer(start)
 func _on_child_entered_tree(node: Node) -> void:
 	if node.is_in_group("Page"):
 		BarreTache.add_window(node)

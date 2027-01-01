@@ -1,0 +1,100 @@
+[gd_scene format=3 uid="uid://bwgyhuw3m7pgy"]
+
+[ext_resource type="Script" uid="uid://mag4vij4syvv" path="res://scene/app/ParcoursGame/end_crystal.gd" id="1_jfbnc"]
+[ext_resource type="AudioStream" uid="uid://dtc0c7d0kqfq3" path="res://Sound/Starting.mp3" id="2_26h61"]
+[ext_resource type="Material" uid="uid://bluls375tq0ec" path="res://scene/app/ParcoursGame/Distortion.tres" id="3_jfbnc"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_a5m6l"]
+radius = 24.738634
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_jfbnc"]
+load_path = "res://.godot/imported/note.png-9dd1ce77dc61bc9b232f61dad96467e9.ctex"
+
+[sub_resource type="Gradient" id="Gradient_sg85x"]
+offsets = PackedFloat32Array(0.5180723, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_nfr70"]
+gradient = SubResource("Gradient_sg85x")
+fill = 1
+fill_from = Vector2(0.5217391, 0.49565217)
+fill_to = Vector2(0.9, 0.16086957)
+
+[sub_resource type="Animation" id="Animation_k6mww"]
+resource_name = "Finish"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Note:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.22, 0.5, 0.73333335, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.08677697, 0.07054679), Vector2(0.162, 0.131), Vector2(-0.033, -0.033), Vector2(0.052, 0.052), Vector2(1e-05, 1e-05)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"change_level"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_wedfn"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Note:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.082, 0.067)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_18lra"]
+_data = {
+&"Finish": SubResource("Animation_k6mww"),
+&"RESET": SubResource("Animation_wedfn")
+}
+
+[node name="EndCrystal" type="Area2D" unique_id=593968447 node_paths=PackedStringArray("anime")]
+z_index = 1
+script = ExtResource("1_jfbnc")
+anime = NodePath("AnimationPlayer")
+activation = ExtResource("2_26h61")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=849191858]
+shape = SubResource("CircleShape2D_a5m6l")
+
+[node name="Note" type="Sprite2D" parent="." unique_id=1922026719]
+material = ExtResource("3_jfbnc")
+position = Vector2(-2.503395e-06, 0.999997)
+scale = Vector2(0.082, 0.067)
+texture = SubResource("CompressedTexture2D_jfbnc")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1227857085]
+color = Color(0.80493456, 0.67409855, 3.85046e-07, 1)
+energy = 2.64
+shadow_enabled = true
+shadow_filter = 1
+texture = SubResource("GradientTexture2D_nfr70")
+texture_scale = 5.67
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1245652542]
+libraries/ = SubResource("AnimationLibrary_18lra")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

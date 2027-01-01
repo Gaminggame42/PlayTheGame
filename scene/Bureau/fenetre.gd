@@ -1,8 +1,8 @@
-extends VBoxContainer
+extends ColorRect
 
 var node : Node
-@onready var CloseButton = $CloseButton
-@onready var texture = $Icon/TextureRect
+@onready var CloseButton = $VBoxContainer/CloseButton
+@onready var texture = $VBoxContainer/Icon/TextureRect
 @export var select_sound : AudioStreamMP3
 
 func set_texture(icon : Texture2D) -> void:

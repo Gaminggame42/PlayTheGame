@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://cht1dkdk8xwhn" path="res://scene/Bureau/bureau.tscn" id="1_70yv6"]
 [ext_resource type="Script" uid="uid://dejjk3xun43hs" path="res://game_manager.gd" id="1_vk86k"]
+[ext_resource type="AudioStream" uid="uid://dtc0c7d0kqfq3" path="res://Sound/Starting.mp3" id="2_eakoi"]
 [ext_resource type="Script" uid="uid://d28dsl4tukv8t" path="res://scene/Batterie/batterie.gd" id="2_o2178"]
 [ext_resource type="Texture2D" uid="uid://dpmrqnnq73mbf" path="res://scene/Batterie/art/battery_full.svg" id="2_smx3j"]
 [ext_resource type="Script" uid="uid://carif5trgsl8l" path="res://scene/Bureau/Script/barre_tache.gd" id="5_shwjl"]
@@ -33,6 +34,7 @@ texture = SubResource("GradientTexture2D_67rph")
 
 [node name="GameManager" type="Node" unique_id=407616275]
 script = ExtResource("1_vk86k")
+start = ExtResource("2_eakoi")
 
 [node name="Bureau" parent="." unique_id=1904810111 instance=ExtResource("1_70yv6")]
 

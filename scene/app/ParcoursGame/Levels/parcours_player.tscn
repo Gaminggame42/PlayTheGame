@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://ubtepfyeh4k6"]
+
+[ext_resource type="Script" uid="uid://cn3dednndf7t1" path="res://scene/app/ParcoursGame/parcours_player.gd" id="1_c3jt6"]
+[ext_resource type="Texture2D" uid="uid://c71v0l36h7325" path="res://scene/app/ParcoursGame/player.png" id="2_cxg0w"]
+[ext_resource type="PackedScene" uid="uid://sj1p3nr774mu" path="res://scene/app/ParcoursGame/Levels/line_2d.tscn" id="2_nmtmi"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hafrb"]
+size = Vector2(34, 34)
+
+[sub_resource type="Gradient" id="Gradient_qy4ji"]
+offsets = PackedFloat32Array(0.36144578, 0.6927711)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ovuml"]
+gradient = SubResource("Gradient_qy4ji")
+fill = 1
+fill_from = Vector2(0.50869566, 0.4826087)
+
+[node name="ParcoursPlayer" type="CharacterBody2D" unique_id=1857940276]
+z_index = 2
+scale = Vector2(1.38, 1.38)
+script = ExtResource("1_c3jt6")
+line = ExtResource("2_nmtmi")
+
+[node name="Player" type="Sprite2D" parent="." unique_id=1281824360]
+scale = Vector2(0.225, 0.225)
+texture = ExtResource("2_cxg0w")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=214714965]
+shape = SubResource("RectangleShape2D_hafrb")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1987998418]
+energy = 1.15
+shadow_enabled = true
+shadow_color = Color(0, 0, 0, 0.24705882)
+texture = SubResource("GradientTexture2D_ovuml")
+texture_scale = 7.07
+
+[node name="Timer" type="Timer" parent="." unique_id=23573186]
+wait_time = 0.02
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

@@ -1,0 +1,233 @@
+[gd_scene format=4 uid="uid://cjyld0556i0un"]
+
+[ext_resource type="PackedScene" uid="uid://bbrt8dwv8eeyk" path="res://scene/app/ParcoursGame/Levels/tile_map_layer.tscn" id="1_m2ehg"]
+[ext_resource type="Texture2D" uid="uid://d3c51d238vfsi" path="res://assets/art/porte4.png" id="1_sbvyc"]
+[ext_resource type="Texture2D" uid="uid://cp4581bbx1y4g" path="res://assets/art/porte3.png" id="2_xbdk0"]
+[ext_resource type="Texture2D" uid="uid://d1httgrx835ud" path="res://assets/art/porte2.png" id="3_35yqp"]
+[ext_resource type="PackedScene" uid="uid://ubtepfyeh4k6" path="res://scene/app/ParcoursGame/Levels/parcours_player.tscn" id="3_wllw5"]
+[ext_resource type="PackedScene" uid="uid://qb4car4c0bvl" path="res://scene/app/ParcoursGame/Levels/dash_dot.tscn" id="4_sbvyc"]
+[ext_resource type="Texture2D" uid="uid://bn60jxvjajt4j" path="res://assets/art/porte1.png" id="4_v4vic"]
+
+[sub_resource type="Animation" id="Animation_sbvyc"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Porte4:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Porte3:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Porte2:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-2.9999962, 1.0000153)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Porte1:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(17, -14)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Porte3:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Porte4:scale")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-0.32, -0.32)]
+}
+
+[sub_resource type="Animation" id="Animation_xbdk0"]
+resource_name = "Unlock"
+length = 6.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Porte4:rotation")
+tracks/0/interp = 4
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.78, 1.07, 2.58, 3.56, 4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 2.1240656, 2.1240656, -1.8587756, 4.42441, 0.6195919]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Porte3:rotation")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 3.11, 4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 6.2831855]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Porte2:position")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.82, 2.45, 5.643849),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-2.9999962, 1.0000153), Vector2(-2.9999962, 1.0000153), Vector2(-22.39, 22.83), Vector2(3.647213, 2.3982754)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Porte1:position")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 4.09, 4.85, 5.5732465),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(17, -14), Vector2(17, -14), Vector2(4.39, 1.3), Vector2(0.74861145, 4.1552505)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Porte3:modulate")
+tracks/4/interp = 2
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(3.8236, 4.9136),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Porte4:scale")
+tracks/5/interp = 2
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(3.96, 5.79),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.31, 0.31), Vector2(1.26, 1.26)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_35yqp"]
+_data = {
+&"RESET": SubResource("Animation_sbvyc"),
+&"Unlock": SubResource("Animation_xbdk0")
+}
+
+[sub_resource type="GDScript" id="GDScript_7y3bw"]
+script/source = "extends AnimationPlayer
+
+
+func _input(event: InputEvent) -> void:
+	if Input.is_action_just_pressed(\"shortcut\"):
+		self.play(\"Unlock\")
+"
+
+[node name="Level4" type="Node2D" unique_id=1271850884 groups=["Level"]]
+
+[node name="Lock" type="Node2D" parent="." unique_id=251979302]
+modulate = Color(0.47099686, 0.16073999, 0.06350598, 1)
+position = Vector2(554, 347)
+metadata/_edit_group_ = true
+
+[node name="Porte4" type="Sprite2D" parent="Lock" unique_id=1745795087]
+scale = Vector2(-0.32, -0.32)
+texture = ExtResource("1_sbvyc")
+
+[node name="Porte3" type="Sprite2D" parent="Lock" unique_id=1586247718]
+scale = Vector2(0.33, 0.33)
+texture = ExtResource("2_xbdk0")
+
+[node name="Porte2" type="Sprite2D" parent="Lock" unique_id=1948148461]
+position = Vector2(-2.9999962, 1.0000153)
+scale = Vector2(0.24, 0.24)
+texture = ExtResource("3_35yqp")
+
+[node name="Porte1" type="Sprite2D" parent="Lock" unique_id=1116245000]
+position = Vector2(17, -14)
+scale = Vector2(0.22, 0.22)
+texture = ExtResource("4_v4vic")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Lock" unique_id=745198377]
+libraries/ = SubResource("AnimationLibrary_35yqp")
+script = SubResource("GDScript_7y3bw")
+
+[node name="TileMapLayer" parent="." unique_id=1966182018 instance=ExtResource("1_m2ehg")]
+position = Vector2(46.999996, 502)
+tile_map_data = PackedByteArray("AAAAAAEAAAABAAAAAAABAAEAAAABAAAAAAACAAEAAAABAAAAAAD//wEAAAABAAAAAAADAAEAAAABAAAAAAD//wIAAAAAAAAAAAAAAAIAAAAAAAAAAAABAAIAAAAAAAAAAAACAAIAAAAAAAAAAAADAAIAAAAAAAAAAAD//wMAAAAAAAAAAAAAAAMAAAAAAAAAAAABAAMAAAAAAAAAAAACAAMAAAAAAAAAAAADAAMAAAAAAAAAAAAGAAMAAAAAAAAAAAAGAAIAAAAAAAAAAAAGAAEAAAABAAAAAAAHAAEAAAABAAAAAAAHAAIAAAAAAAAAAAAHAAMAAAAAAAAAAAALAAEAAAABAAAAAAAKAAEAAAABAAAAAAAKAAIAAAAAAAAAAAALAAIAAAAAAAAAAAALAAMAAAAAAAAAAAAKAAMAAAAAAAAAAAAOAAEAAAABAAAAAAAOAAIAAAAAAAAAAAAOAAMAAAAAAAAAAAAPAAMAAAAAAAAAAAAQAAMAAAAAAAAAAAARAAMAAAAAAAAAAAASAAMAAAAAAAAAAAATAAMAAAAAAAAAAAAUAAMAAAAAAAAAAAAUAAIAAAAAAAAAAAAUAAEAAAABAAAAAAATAAEAAAABAAAAAAASAAEAAAABAAAAAAARAAEAAAABAAAAAAAQAAEAAAABAAAAAAAPAAEAAAABAAAAAAAPAAIAAAAAAAAAAAAQAAIAAAAAAAAAAAARAAIAAAAAAAAAAAASAAIAAAAAAAAAAAATAAIAAAAAAAAAAAAEAAEAAAABAAAAAAAFAAEAAAABAAAAAAAIAAEAAAABAAAAAAAJAAIAAAAAAAAAAAAMAAEAAAABAAAAAAANAAEAAAABAAAAAAAJAAEAAAABAAAAAAAEAAMAAAAAAAAAAAAFAAIAAAAAAAAAAAAIAAIAAAAAAAAAAAAMAAIAAAAAAAAAAAANAAIAAAAAAAAAAAD+/wIAAAAAAAAAAAD+/wMAAAAAAAAAAAAEAAIAAAAAAAAAAAAFAAMAAAAAAAAAAAAIAAMAAAAAAAAAAAAJAAMAAAAAAAAAAAAMAAMAAAAAAAAAAAANAAMAAAAAAAAAAAAVAAIAAAAAAAAAAAAVAAMAAAAAAAAAAAAWAAIAAAAAAAAAAAAWAAMAAAAAAAAAAAD+/wEAAAABAAAAAAAVAAEAAAABAAAAAAAWAAEAAAABAAAAAAA=")
+
+[node name="DashDot" parent="." unique_id=575507141 instance=ExtResource("4_sbvyc")]
+position = Vector2(316, 455)
+
+[node name="DashDot2" parent="." unique_id=1960613158 instance=ExtResource("4_sbvyc")]
+position = Vector2(555, 452)
+
+[node name="DashDot3" parent="." unique_id=1912593322 instance=ExtResource("4_sbvyc")]
+position = Vector2(790, 448)
+
+[node name="DashDot4" parent="." unique_id=955307704 instance=ExtResource("4_sbvyc")]
+position = Vector2(398, 305)
+
+[node name="DashDot5" parent="." unique_id=413386723 instance=ExtResource("4_sbvyc")]
+position = Vector2(560, 303)
+
+[node name="DashDot6" parent="." unique_id=947657043 instance=ExtResource("4_sbvyc")]
+position = Vector2(720, 305)
+
+[node name="DashDot7" parent="." unique_id=579240950 instance=ExtResource("4_sbvyc")]
+position = Vector2(563, 130)
+
+[node name="ParcoursPlayer" parent="." unique_id=1857940276 node_paths=PackedStringArray("tile_map") instance=ExtResource("3_wllw5")]
+position = Vector2(170, 515)
+tile_map = NodePath("../TileMapLayer")

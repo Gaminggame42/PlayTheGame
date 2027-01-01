@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://btxdfni6uo4t" path="res://scene/Bureau/Script/bureau.gd" id="1_h5qq3"]
 [ext_resource type="Texture2D" uid="uid://myb5sa3r52w4" path="res://assets/art/WallPaper.jpg" id="2_pback"]
+[ext_resource type="Texture2D" uid="uid://hnohtfp3hilx" path="res://BureauAssets/Parametre.png" id="4_6ilxp"]
 [ext_resource type="Texture2D" uid="uid://sc0sx5yiwumk" path="res://assets/art/mobile-app-7460205_1280.png" id="4_hwho0"]
 [ext_resource type="Texture2D" uid="uid://dtslnxbojuede" path="res://assets/art/MysteryGameIcon.png" id="4_pback"]
 [ext_resource type="Texture2D" uid="uid://cxbloohlfrtm2" path="res://assets/art/notes.png" id="5_pback"]
@@ -10,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://bao1ln8yj345j" path="res://BureauAssets/Dossier.png" id="8_rq4ts"]
 
 [node name="Bureau" type="Control" unique_id=1904810111]
+z_index = -4
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -19,6 +21,7 @@ grow_vertical = 2
 script = ExtResource("1_h5qq3")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1507369264]
+z_index = -4
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -43,7 +46,12 @@ layout_mode = 2
 theme_override_constants/h_separation = 18
 columns = 3
 
-[node name="Dossier" parent="MarginContainer/GridContainer" unique_id=1053222049 instance=ExtResource("7_j30rc")]
+[node name="Parametre" parent="MarginContainer/GridContainer" unique_id=1053222049 instance=ExtResource("7_j30rc")]
+layout_mode = 2
+texture = ExtResource("4_6ilxp")
+App_name = "Parametre"
+
+[node name="Dossier" parent="MarginContainer/GridContainer" unique_id=276067895 instance=ExtResource("7_j30rc")]
 layout_mode = 2
 texture = ExtResource("8_rq4ts")
 Scene = "res://dossier.tscn"

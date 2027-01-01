@@ -1,19 +1,35 @@
 [gd_scene format=3 uid="uid://qb4car4c0bvl"]
 
 [ext_resource type="Script" uid="uid://vqs0krly4kqp" path="res://dash_dot.gd" id="1_q87n0"]
-[ext_resource type="Shader" uid="uid://dkom5aq7yhqc8" path="res://scene/app/ParcoursGame/EndCrystal.gdshader" id="2_b1dnf"]
+[ext_resource type="AudioStream" uid="uid://dw3nb0sfvodkh" path="res://Sound/Activation.mp3" id="2_rkay8"]
+[ext_resource type="AudioStream" uid="uid://1w3xlfsqd5u7" path="res://Sound/return.mp3" id="3_gfkkp"]
 [ext_resource type="Texture2D" uid="uid://dc3wmr43kthxa" path="res://scene/app/ParcoursGame/note.png" id="3_rkay8"]
+[ext_resource type="Material" uid="uid://cgwnge10o8rqu" path="res://scene/app/ParcoursGame/DashDot.tres" id="4_rkay8"]
+[ext_resource type="Texture2D" uid="uid://t6012vgfj8av" path="res://assets/art/cercle.png" id="6_gfkkp"]
+
+[sub_resource type="Gradient" id="Gradient_gfkkp"]
+offsets = PackedFloat32Array(0, 0.1746988, 0.49096385)
+colors = PackedColorArray(0.4773225, 2.5613905e-05, 0.3786989, 1, 3.4152105, 0.00010779174, 2.209941, 0.7411765, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_mkr25"]
+gradient = SubResource("Gradient_gfkkp")
+fill = 1
+fill_from = Vector2(0.51521736, 0.51521736)
+fill_to = Vector2(0.7326087, 0.23260869)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_7y3bw"]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 22.08
+gravity = Vector3(0, -50, 0)
+scale_min = 0.19999999
+scale_max = 0.5
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_gfkkp"]
+light_mode = 1
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_a5m6l"]
 radius = 24.738634
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_tqwv0"]
-shader = ExtResource("2_b1dnf")
-shader_parameter/force = 0.0750000035625
-shader_parameter/frequence = 24.69200112537
-shader_parameter/vitesse = 18.742000890245
-shader_parameter/alpha = 1.0
-shader_parameter/color = Color(0, 1.2847424, 1.316615, 1)
 
 [sub_resource type="Gradient" id="Gradient_sg85x"]
 offsets = PackedFloat32Array(0.5180723, 1)
@@ -25,21 +41,34 @@ fill = 1
 fill_from = Vector2(0.5217391, 0.49565217)
 fill_to = Vector2(0.9, 0.16086957)
 
-[node name="DashDot" type="Area2D" unique_id=575507141]
+[node name="DashDot" type="Area2D" unique_id=575507141 node_paths=PackedStringArray("cercle")]
 script = ExtResource("1_q87n0")
+sound = ExtResource("2_rkay8")
+pop = ExtResource("3_gfkkp")
+cercle = NodePath("Cercle")
 metadata/_edit_group_ = true
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1961623068]
+texture = SubResource("GradientTexture2D_mkr25")
+process_material = SubResource("ParticleProcessMaterial_7y3bw")
+
+[node name="Cercle" type="Sprite2D" parent="." unique_id=1886750940]
+modulate = Color(1.5080092, 0.13106214, 1.4731498, 1)
+material = SubResource("CanvasItemMaterial_gfkkp")
+scale = Vector2(0.09, 0.09)
+texture = ExtResource("6_gfkkp")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1566006929]
 shape = SubResource("CircleShape2D_a5m6l")
 
 [node name="Note" type="Sprite2D" parent="." unique_id=882538261]
-material = SubResource("ShaderMaterial_tqwv0")
+material = ExtResource("4_rkay8")
 position = Vector2(-2.503395e-06, 0.999997)
 scale = Vector2(0.082, 0.067)
 texture = ExtResource("3_rkay8")
 
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=1554688350]
-color = Color(0, 0.7552339, 0.9350684, 1)
+color = Color(1.92523e-07, 0.76053065, 0.9080753, 1)
 energy = 2.64
 shadow_enabled = true
 shadow_filter = 1

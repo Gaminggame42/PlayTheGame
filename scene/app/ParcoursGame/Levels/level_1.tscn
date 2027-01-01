@@ -1,146 +1,17 @@
 [gd_scene format=3 uid="uid://dwyav31h7wi65"]
 
 [ext_resource type="PackedScene" uid="uid://bbrt8dwv8eeyk" path="res://scene/app/ParcoursGame/Levels/tile_map_layer.tscn" id="1_0ex5g"]
-[ext_resource type="Script" uid="uid://cn3dednndf7t1" path="res://scene/app/ParcoursGame/parcours_player.gd" id="2_sef12"]
-[ext_resource type="Texture2D" uid="uid://c71v0l36h7325" path="res://scene/app/ParcoursGame/player.png" id="3_sy7pi"]
-[ext_resource type="Script" uid="uid://mag4vij4syvv" path="res://scene/app/ParcoursGame/end_crystal.gd" id="4_0gu4x"]
-[ext_resource type="Shader" uid="uid://dkom5aq7yhqc8" path="res://scene/app/ParcoursGame/EndCrystal.gdshader" id="5_k0kqj"]
-[ext_resource type="Texture2D" uid="uid://dc3wmr43kthxa" path="res://scene/app/ParcoursGame/note.png" id="6_wyll1"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_hafrb"]
-size = Vector2(34, 34)
-
-[sub_resource type="Gradient" id="Gradient_qy4ji"]
-offsets = PackedFloat32Array(0.36144578, 0.6927711)
-colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_ovuml"]
-gradient = SubResource("Gradient_qy4ji")
-fill = 1
-fill_from = Vector2(0.50869566, 0.4826087)
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_a5m6l"]
-radius = 24.738634
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_1kima"]
-shader = ExtResource("5_k0kqj")
-shader_parameter/force = 0.038000001805
-shader_parameter/frequence = 11.7690005115275
-shader_parameter/vitesse = 14.4510006864225
-shader_parameter/alpha = 1.0
-shader_parameter/color = Color(0.7509323, 0.63004345, 5.7756904e-07, 1)
-
-[sub_resource type="Gradient" id="Gradient_sg85x"]
-offsets = PackedFloat32Array(0.5180723, 1)
-colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_nfr70"]
-gradient = SubResource("Gradient_sg85x")
-fill = 1
-fill_from = Vector2(0.5217391, 0.49565217)
-fill_to = Vector2(0.9, 0.16086957)
-
-[sub_resource type="Animation" id="Animation_k6mww"]
-resource_name = "Finish"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Note:scale")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.22, 0.5, 0.73333335, 1),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
-"update": 0,
-"values": [Vector2(0.08677697, 0.07054679), Vector2(0.162, 0.131), Vector2(-0.033, -0.033), Vector2(0.052, 0.052), Vector2(1e-05, 1e-05)]
-}
-tracks/1/type = "method"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath(".")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(1),
-"transitions": PackedFloat32Array(1),
-"values": [{
-"args": [],
-"method": &"change_level"
-}]
-}
-
-[sub_resource type="Animation" id="Animation_wedfn"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Note:scale")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(0.082, 0.067)]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_18lra"]
-_data = {
-&"Finish": SubResource("Animation_k6mww"),
-&"RESET": SubResource("Animation_wedfn")
-}
+[ext_resource type="PackedScene" uid="uid://ubtepfyeh4k6" path="res://scene/app/ParcoursGame/Levels/parcours_player.tscn" id="2_5ppwf"]
+[ext_resource type="PackedScene" uid="uid://bwgyhuw3m7pgy" path="res://scene/app/ParcoursGame/Levels/end_crystal.tscn" id="4_xacut"]
 
 [node name="Level1" type="Node2D" unique_id=1271850884 groups=["Level"]]
 
 [node name="TileMapLayer" parent="." unique_id=1966182018 instance=ExtResource("1_0ex5g")]
 position = Vector2(46.999996, 502)
 
-[node name="ParcoursPlayer" type="CharacterBody2D" parent="." unique_id=434169150 node_paths=PackedStringArray("tile_map")]
-z_index = 2
+[node name="EndCrystal" parent="." unique_id=593968447 instance=ExtResource("4_xacut")]
+position = Vector2(976, 441)
+
+[node name="ParcoursPlayer" parent="." unique_id=1857940276 node_paths=PackedStringArray("tile_map") instance=ExtResource("2_5ppwf")]
 position = Vector2(38, 525)
-scale = Vector2(1.38, 1.38)
-script = ExtResource("2_sef12")
 tile_map = NodePath("../TileMapLayer")
-
-[node name="Player" type="Sprite2D" parent="ParcoursPlayer" unique_id=682463203]
-scale = Vector2(0.225, 0.225)
-texture = ExtResource("3_sy7pi")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ParcoursPlayer" unique_id=1578666999]
-shape = SubResource("RectangleShape2D_hafrb")
-
-[node name="PointLight2D" type="PointLight2D" parent="ParcoursPlayer" unique_id=645708428]
-energy = 1.15
-shadow_enabled = true
-shadow_color = Color(0, 0, 0, 0.24705882)
-texture = SubResource("GradientTexture2D_ovuml")
-texture_scale = 7.07
-
-[node name="EndCrystal" type="Area2D" parent="." unique_id=1250919308 node_paths=PackedStringArray("anime")]
-z_index = 1
-position = Vector2(990, 467)
-script = ExtResource("4_0gu4x")
-anime = NodePath("AnimationPlayer")
-metadata/_edit_group_ = true
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="EndCrystal" unique_id=811515970]
-shape = SubResource("CircleShape2D_a5m6l")
-
-[node name="Note" type="Sprite2D" parent="EndCrystal" unique_id=25480542]
-material = SubResource("ShaderMaterial_1kima")
-position = Vector2(-2.503395e-06, 0.999997)
-scale = Vector2(0.082, 0.067)
-texture = ExtResource("6_wyll1")
-
-[node name="PointLight2D" type="PointLight2D" parent="EndCrystal" unique_id=867428083]
-color = Color(0.80493456, 0.67409855, 3.85046e-07, 1)
-energy = 2.64
-shadow_enabled = true
-shadow_filter = 1
-texture = SubResource("GradientTexture2D_nfr70")
-texture_scale = 5.67
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="EndCrystal" unique_id=521081886]
-libraries/ = SubResource("AnimationLibrary_18lra")
-
-[connection signal="body_entered" from="EndCrystal" to="EndCrystal" method="_on_body_entered"]

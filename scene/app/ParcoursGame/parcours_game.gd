@@ -7,8 +7,8 @@ var level_nb := 0
 func _on_play_pressed() -> void:
 	$UI.hide()
 
-func ready() -> void:
-	pass
+func _ready() -> void:
+	next_level()
 
 func next_level(next : bool = false) -> void:
 	if next:

@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://cugi168xr8rby" path="res://scene/app/ParcoursGame/parcours_game.gd" id="1_k71wo"]
 [ext_resource type="LabelSettings" uid="uid://bf0kmldu84p2f" path="res://assets/Themes/TitleLabel.tres" id="1_ojqw2"]
 [ext_resource type="Texture2D" uid="uid://cd6qk4osad01c" path="res://assets/art/icon.svg" id="2_sj4nf"]
-[ext_resource type="PackedScene" uid="uid://dwyav31h7wi65" path="res://scene/app/ParcoursGame/Levels/level_1.tscn" id="3_ll0ou"]
+[ext_resource type="Texture2D" uid="uid://myb5sa3r52w4" path="res://assets/art/WallPaper.jpg" id="3_fdtib"]
 [ext_resource type="Theme" uid="uid://b2sfyuhklv4g2" path="res://assets/Themes/BaseButton.tres" id="4_sj4nf"]
 [ext_resource type="Script" uid="uid://b3fhv1y7cap6b" path="res://scene/app/ParcoursGame/fall_zone.gd" id="6_fdtib"]
 
@@ -60,29 +60,29 @@ adjustment_color_correction = SubResource("GradientTexture2D_fdtib")
 [node name="ParcoursGame" type="Node" unique_id=2098592656 groups=["Page"]]
 script = ExtResource("1_k71wo")
 icon = ExtResource("2_sj4nf")
-LEVEL = Array[String](["res://scene/app/ParcoursGame/Levels/level_1.tscn", "res://scene/app/ParcoursGame/Levels/level_2.tscn", "res://scene/app/ParcoursGame/Levels/level_3.tscn"])
+LEVEL = Array[String](["res://scene/app/ParcoursGame/Levels/level_1.tscn", "res://scene/app/ParcoursGame/Levels/level_2.tscn", "res://scene/app/ParcoursGame/Levels/level_3.tscn", "res://scene/app/ParcoursGame/Levels/level_4.tscn"])
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=97066224]
 light_mask = 2
-z_index = 1
+z_index = -1
 position = Vector2(72, 777)
 texture = SubResource("GradientTexture2D_hafrb")
 lifetime = 2.5
 visibility_rect = Rect2(-28.92, -100, 228.23, -468.465)
 process_material = SubResource("ParticleProcessMaterial_ovuml")
 
-[node name="Level1" parent="." unique_id=1271850884 instance=ExtResource("3_ll0ou")]
-
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1292633776]
 color = Color(0.06879827, 0.06879828, 0.06879828, 1)
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1037006290]
+[node name="ColorRect" type="TextureRect" parent="." unique_id=1450985395]
+modulate = Color(0.12692425, 0.12692425, 0.12692425, 1)
+z_index = -2
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 1)
+texture = ExtResource("3_fdtib")
 
 [node name="UI" type="Control" parent="." unique_id=1005725922]
 visible = false
