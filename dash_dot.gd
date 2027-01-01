@@ -3,6 +3,8 @@ extends Area2D
 @export var sound : AudioStreamMP3
 @export var pop : AudioStreamMP3
 @export var cercle : Sprite2D
+@export var code := false
+@export var code_nb : int
 
 var tween : Tween
 var use := false
@@ -11,10 +13,13 @@ func _ready() -> void:
 	var cercle_tween : Tween = create_tween().set_loops().set_ease(Tween.EASE_OUT)
 	cercle_tween.tween_property(cercle, "scale:x", -0.09, 0.8)
 	cercle_tween.tween_property(cercle, "scale:x", 0.09, 0.8)
+	
 func _on_body_entered(body: Node2D) -> void:
 	if body is CharacterBody2D and not use:
 		if tween and tween.is_valid():
 			tween.kill()
+		if code:
+			get_parent().combinaison_draw(self)
 		use = true
 		SoundGlobal.jouer(sound, 0, randf_range(0.8, 1.3))
 		body.jump()

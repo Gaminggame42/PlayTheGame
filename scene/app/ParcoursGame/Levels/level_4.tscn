@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://ubtepfyeh4k6" path="res://scene/app/ParcoursGame/Levels/parcours_player.tscn" id="3_wllw5"]
 [ext_resource type="PackedScene" uid="uid://qb4car4c0bvl" path="res://scene/app/ParcoursGame/Levels/dash_dot.tscn" id="4_sbvyc"]
 [ext_resource type="Texture2D" uid="uid://bn60jxvjajt4j" path="res://assets/art/porte1.png" id="4_v4vic"]
+[ext_resource type="Script" uid="uid://f76785ny2nrn" path="res://scene/app/ParcoursGame/Levels/lock.gd" id="7_xbdk0"]
 
 [sub_resource type="Animation" id="Animation_sbvyc"]
 length = 0.001
@@ -176,30 +177,30 @@ func _input(event: InputEvent) -> void:
 
 [node name="Level4" type="Node2D" unique_id=1271850884 groups=["Level"]]
 
-[node name="Lock" type="Node2D" parent="." unique_id=251979302]
+[node name="Door" type="Node2D" parent="." unique_id=251979302]
 modulate = Color(0.47099686, 0.16073999, 0.06350598, 1)
 position = Vector2(554, 347)
 metadata/_edit_group_ = true
 
-[node name="Porte4" type="Sprite2D" parent="Lock" unique_id=1745795087]
+[node name="Porte4" type="Sprite2D" parent="Door" unique_id=1745795087]
 scale = Vector2(-0.32, -0.32)
 texture = ExtResource("1_sbvyc")
 
-[node name="Porte3" type="Sprite2D" parent="Lock" unique_id=1586247718]
+[node name="Porte3" type="Sprite2D" parent="Door" unique_id=1586247718]
 scale = Vector2(0.33, 0.33)
 texture = ExtResource("2_xbdk0")
 
-[node name="Porte2" type="Sprite2D" parent="Lock" unique_id=1948148461]
+[node name="Porte2" type="Sprite2D" parent="Door" unique_id=1948148461]
 position = Vector2(-2.9999962, 1.0000153)
 scale = Vector2(0.24, 0.24)
 texture = ExtResource("3_35yqp")
 
-[node name="Porte1" type="Sprite2D" parent="Lock" unique_id=1116245000]
+[node name="Porte1" type="Sprite2D" parent="Door" unique_id=1116245000]
 position = Vector2(17, -14)
 scale = Vector2(0.22, 0.22)
 texture = ExtResource("4_v4vic")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Lock" unique_id=745198377]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Door" unique_id=745198377]
 libraries/ = SubResource("AnimationLibrary_35yqp")
 script = SubResource("GDScript_7y3bw")
 
@@ -207,27 +208,42 @@ script = SubResource("GDScript_7y3bw")
 position = Vector2(46.999996, 502)
 tile_map_data = PackedByteArray("AAAAAAEAAAABAAAAAAABAAEAAAABAAAAAAACAAEAAAABAAAAAAD//wEAAAABAAAAAAADAAEAAAABAAAAAAD//wIAAAAAAAAAAAAAAAIAAAAAAAAAAAABAAIAAAAAAAAAAAACAAIAAAAAAAAAAAADAAIAAAAAAAAAAAD//wMAAAAAAAAAAAAAAAMAAAAAAAAAAAABAAMAAAAAAAAAAAACAAMAAAAAAAAAAAADAAMAAAAAAAAAAAAGAAMAAAAAAAAAAAAGAAIAAAAAAAAAAAAGAAEAAAABAAAAAAAHAAEAAAABAAAAAAAHAAIAAAAAAAAAAAAHAAMAAAAAAAAAAAALAAEAAAABAAAAAAAKAAEAAAABAAAAAAAKAAIAAAAAAAAAAAALAAIAAAAAAAAAAAALAAMAAAAAAAAAAAAKAAMAAAAAAAAAAAAOAAEAAAABAAAAAAAOAAIAAAAAAAAAAAAOAAMAAAAAAAAAAAAPAAMAAAAAAAAAAAAQAAMAAAAAAAAAAAARAAMAAAAAAAAAAAASAAMAAAAAAAAAAAATAAMAAAAAAAAAAAAUAAMAAAAAAAAAAAAUAAIAAAAAAAAAAAAUAAEAAAABAAAAAAATAAEAAAABAAAAAAASAAEAAAABAAAAAAARAAEAAAABAAAAAAAQAAEAAAABAAAAAAAPAAEAAAABAAAAAAAPAAIAAAAAAAAAAAAQAAIAAAAAAAAAAAARAAIAAAAAAAAAAAASAAIAAAAAAAAAAAATAAIAAAAAAAAAAAAEAAEAAAABAAAAAAAFAAEAAAABAAAAAAAIAAEAAAABAAAAAAAJAAIAAAAAAAAAAAAMAAEAAAABAAAAAAANAAEAAAABAAAAAAAJAAEAAAABAAAAAAAEAAMAAAAAAAAAAAAFAAIAAAAAAAAAAAAIAAIAAAAAAAAAAAAMAAIAAAAAAAAAAAANAAIAAAAAAAAAAAD+/wIAAAAAAAAAAAD+/wMAAAAAAAAAAAAEAAIAAAAAAAAAAAAFAAMAAAAAAAAAAAAIAAMAAAAAAAAAAAAJAAMAAAAAAAAAAAAMAAMAAAAAAAAAAAANAAMAAAAAAAAAAAAVAAIAAAAAAAAAAAAVAAMAAAAAAAAAAAAWAAIAAAAAAAAAAAAWAAMAAAAAAAAAAAD+/wEAAAABAAAAAAAVAAEAAAABAAAAAAAWAAEAAAABAAAAAAA=")
 
-[node name="DashDot" parent="." unique_id=575507141 instance=ExtResource("4_sbvyc")]
-position = Vector2(316, 455)
-
-[node name="DashDot2" parent="." unique_id=1960613158 instance=ExtResource("4_sbvyc")]
-position = Vector2(555, 452)
-
-[node name="DashDot3" parent="." unique_id=1912593322 instance=ExtResource("4_sbvyc")]
-position = Vector2(790, 448)
-
-[node name="DashDot4" parent="." unique_id=955307704 instance=ExtResource("4_sbvyc")]
-position = Vector2(398, 305)
-
-[node name="DashDot5" parent="." unique_id=413386723 instance=ExtResource("4_sbvyc")]
-position = Vector2(560, 303)
-
-[node name="DashDot6" parent="." unique_id=947657043 instance=ExtResource("4_sbvyc")]
-position = Vector2(720, 305)
-
-[node name="DashDot7" parent="." unique_id=579240950 instance=ExtResource("4_sbvyc")]
-position = Vector2(563, 130)
-
 [node name="ParcoursPlayer" parent="." unique_id=1857940276 node_paths=PackedStringArray("tile_map") instance=ExtResource("3_wllw5")]
 position = Vector2(170, 515)
 tile_map = NodePath("../TileMapLayer")
+
+[node name="Lock" type="Node2D" parent="." unique_id=128422690 node_paths=PackedStringArray("line")]
+script = ExtResource("7_xbdk0")
+line = NodePath("Line2D")
+
+[node name="Line2D" type="Line2D" parent="Lock" unique_id=1776519200]
+position = Vector2(554, 347)
+default_color = Color(2.8312423, 4.28375, 2.88817e-05, 1)
+
+[node name="DashDot" parent="Lock" unique_id=575507141 instance=ExtResource("4_sbvyc")]
+position = Vector2(316, 455)
+code = true
+
+[node name="DashDot2" parent="Lock" unique_id=1960613158 instance=ExtResource("4_sbvyc")]
+position = Vector2(555, 452)
+code = true
+
+[node name="DashDot3" parent="Lock" unique_id=1912593322 instance=ExtResource("4_sbvyc")]
+position = Vector2(790, 448)
+code = true
+
+[node name="DashDot4" parent="Lock" unique_id=955307704 instance=ExtResource("4_sbvyc")]
+position = Vector2(398, 305)
+code = true
+
+[node name="DashDot5" parent="Lock" unique_id=413386723 instance=ExtResource("4_sbvyc")]
+position = Vector2(560, 303)
+code = true
+
+[node name="DashDot6" parent="Lock" unique_id=947657043 instance=ExtResource("4_sbvyc")]
+position = Vector2(720, 305)
+code = true
+
+[node name="DashDot7" parent="Lock" unique_id=579240950 instance=ExtResource("4_sbvyc")]
+position = Vector2(563, 130)
+code = true
