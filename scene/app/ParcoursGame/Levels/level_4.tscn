@@ -83,6 +83,18 @@ tracks/5/keys = {
 "update": 0,
 "values": [Vector2(-0.32, -0.32)]
 }
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath(".:modulate")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.47099686, 0.16073999, 0.06350598, 1)]
+}
 
 [sub_resource type="Animation" id="Animation_xbdk0"]
 resource_name = "Unlock"
@@ -159,6 +171,18 @@ tracks/5/keys = {
 "update": 0,
 "values": [Vector2(0.31, 0.31), Vector2(1.26, 1.26)]
 }
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath(".:modulate")
+tracks/6/interp = 2
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 3.2, 6.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(0.47099686, 0.16073999, 0.06350598, 1), Color(0, 1.1791308, 5.97884, 1), Color(0, 3.0683112, 0, 1)]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_35yqp"]
 _data = {
@@ -201,6 +225,7 @@ scale = Vector2(0.22, 0.22)
 texture = ExtResource("4_v4vic")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Door" unique_id=745198377]
+unique_name_in_owner = true
 libraries/ = SubResource("AnimationLibrary_35yqp")
 script = SubResource("GDScript_7y3bw")
 
@@ -223,27 +248,34 @@ default_color = Color(2.8312423, 4.28375, 2.88817e-05, 1)
 [node name="DashDot" parent="Lock" unique_id=575507141 instance=ExtResource("4_sbvyc")]
 position = Vector2(316, 455)
 code = true
+code_nb = 4
 
 [node name="DashDot2" parent="Lock" unique_id=1960613158 instance=ExtResource("4_sbvyc")]
 position = Vector2(555, 452)
 code = true
+code_nb = 7
 
 [node name="DashDot3" parent="Lock" unique_id=1912593322 instance=ExtResource("4_sbvyc")]
 position = Vector2(790, 448)
 code = true
+code_nb = 1
 
 [node name="DashDot4" parent="Lock" unique_id=955307704 instance=ExtResource("4_sbvyc")]
 position = Vector2(398, 305)
 code = true
+code_nb = 3
 
 [node name="DashDot5" parent="Lock" unique_id=413386723 instance=ExtResource("4_sbvyc")]
 position = Vector2(560, 303)
 code = true
+code_nb = 5
 
 [node name="DashDot6" parent="Lock" unique_id=947657043 instance=ExtResource("4_sbvyc")]
 position = Vector2(720, 305)
 code = true
+code_nb = 2
 
 [node name="DashDot7" parent="Lock" unique_id=579240950 instance=ExtResource("4_sbvyc")]
-position = Vector2(563, 130)
+position = Vector2(560, 162)
 code = true
+code_nb = 6
