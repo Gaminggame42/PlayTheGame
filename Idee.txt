@@ -1,0 +1,13 @@
+Voici les idées pour mon jeu:
+	
+1. Application qui prend un certain temps à télecharger.
+
+2. Un application 3D avec un coridor semblant "infini".
+
+3. l'Autre qui bloque certaine App.
+
+4. L'Autre bloque ta batterie uniquement lorsque liberé.
+
+5.Notification de batterie (2 différentes)
+
+6. Faire le personnage en renard? Regler la queue
