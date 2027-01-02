@@ -63,7 +63,7 @@ adjustment_saturation = 1.34
 [node name="ParcoursGame" type="Node2D" unique_id=1108767561 groups=["Page"]]
 script = ExtResource("1_k71wo")
 icon = ExtResource("2_sj4nf")
-LEVEL = Array[String](["res://scene/app/ParcoursGame/Levels/level_1.tscn", "res://scene/app/ParcoursGame/Levels/level_2.tscn", "res://scene/app/ParcoursGame/Levels/level_3.tscn", "res://scene/app/ParcoursGame/Levels/level_4.tscn"])
+LEVEL = Array[String](["res://scene/app/ParcoursGame/Levels/level_4.tscn", "res://scene/app/ParcoursGame/Levels/level_1.tscn", "res://scene/app/ParcoursGame/Levels/level_2.tscn", "res://scene/app/ParcoursGame/Levels/level_3.tscn"])
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=97066224]
 light_mask = 2

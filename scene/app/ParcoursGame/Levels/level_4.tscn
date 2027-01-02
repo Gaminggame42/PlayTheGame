@@ -12,6 +12,19 @@
 [ext_resource type="AudioStream" uid="uid://8urk2xe6oo0i" path="res://Sound/Dragon.mp3" id="9_uu7ek"]
 [ext_resource type="AudioStream" uid="uid://t4vp4rrajcjv" path="res://Sound/Rumbling.mp3" id="10_272ov"]
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_272ov"]
+light_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_272ov"]
+offsets = PackedFloat32Array(0, 0.22590362, 0.5572289)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.38918918, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_7y3bw"]
+gradient = SubResource("Gradient_272ov")
+fill = 1
+fill_from = Vector2(0.51304346, 0.4978261)
+fill_to = Vector2(1, 1)
+
 [sub_resource type="Animation" id="Animation_sbvyc"]
 length = 0.001
 tracks/0/type = "value"
@@ -203,23 +216,53 @@ func _input(event: InputEvent) -> void:
 "
 
 [sub_resource type="Gradient" id="Gradient_uu7ek"]
-offsets = PackedFloat32Array(0, 0.40963855)
-colors = PackedColorArray(2.8165433, 0.12007439, 0.17869626, 1, 18.892157, 0, 0, 0)
+offsets = PackedFloat32Array(0, 0.72590363)
+colors = PackedColorArray(1, 0, 0, 1, 0, 0, 0, 0)
 
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_03gr0"]
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_uu7ek"]
 gradient = SubResource("Gradient_uu7ek")
 fill = 1
-fill_from = Vector2(0.5347826, 0.526087)
+fill_from = Vector2(0.47608694, 0.49347827)
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_0y0pv"]
 particle_flag_disable_z = true
 gravity = Vector3(0, 0, 0)
 linear_accel_min = 99.99999
 linear_accel_max = 99.99999
+radial_accel_min = -100.0
+radial_accel_max = 99.99999
 tangential_accel_min = -100.0
 tangential_accel_max = 99.99999
+color = Color(0.8776157, 0.8776158, 0.8776157, 1)
 
 [node name="Level4" type="Node2D" unique_id=1271850884 groups=["Level"]]
+
+[node name="Logo" type="Node2D" parent="." unique_id=602494730]
+unique_name_in_owner = true
+visible = false
+modulate = Color(1.2771016, 0.038648997, 0, 1)
+z_index = 1
+material = SubResource("CanvasItemMaterial_272ov")
+position = Vector2(574, 334)
+
+[node name="Porte1" type="Sprite2D" parent="Logo" unique_id=1677922016]
+show_behind_parent = true
+position = Vector2(-16.000017, 13.999991)
+scale = Vector2(0.27, 0.27)
+texture = ExtResource("4_v4vic")
+
+[node name="Porte2" type="Sprite2D" parent="Logo" unique_id=437722792]
+show_behind_parent = true
+position = Vector2(-10.000017, 11.999991)
+scale = Vector2(-0.58, -0.58)
+texture = ExtResource("4_v4vic")
+
+[node name="PointLight2D" type="PointLight2D" parent="Logo" unique_id=388020148]
+position = Vector2(-25, 15)
+color = Color(6.3521256, 0, 0.3902466, 1)
+energy = 9.3
+texture = SubResource("GradientTexture2D_7y3bw")
+texture_scale = 8.48
 
 [node name="Door" type="Node2D" parent="." unique_id=251979302]
 modulate = Color(0.47099686, 0.16073999, 0.06350598, 1)
@@ -235,11 +278,13 @@ scale = Vector2(0.33, 0.33)
 texture = ExtResource("2_xbdk0")
 
 [node name="Porte2" type="Sprite2D" parent="Door" unique_id=1948148461]
+show_behind_parent = true
 position = Vector2(-2.9999962, 1.0000153)
 scale = Vector2(0.24, 0.24)
 texture = ExtResource("3_35yqp")
 
 [node name="Porte1" type="Sprite2D" parent="Door" unique_id=1116245000]
+show_behind_parent = true
 position = Vector2(17, -14)
 scale = Vector2(0.22, 0.22)
 texture = ExtResource("4_v4vic")
@@ -259,9 +304,10 @@ script = ExtResource("5_35yqp")
 [node name="GPUParticles2D" type="GPUParticles2D" parent="Door" unique_id=297725155]
 unique_name_in_owner = true
 show_behind_parent = true
+z_index = -1
 emitting = false
-amount = 100
-texture = SubResource("GradientTexture2D_03gr0")
+amount = 200
+texture = SubResource("GradientTexture2D_uu7ek")
 lifetime = 2.67
 process_material = SubResource("ParticleProcessMaterial_0y0pv")
 

@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://yxv81ihvlmbp" path="res://notification_center.gd" id="8_gth8u"]
 [ext_resource type="Texture2D" uid="uid://dgng3rnm8uplg" path="res://addons/at-icons/node/comedy_mask.svg" id="9_dq8jp"]
 [ext_resource type="AudioStream" uid="uid://cmuisqawuu464" path="res://Sound/Notification.mp3" id="9_yawsv"]
+[ext_resource type="FontFile" uid="uid://d33ifptx70gmg" path="res://assets/font/DynaPuff-Regular.ttf" id="11_yawsv"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o2178"]
 content_margin_left = 2.0
@@ -42,6 +43,7 @@ border_width_top = 4
 border_width_bottom = 4
 
 [sub_resource type="LabelSettings" id="LabelSettings_ovuml"]
+font = ExtResource("11_yawsv")
 font_size = 12
 
 [node name="GameManager" type="Node" unique_id=407616275 node_paths=PackedStringArray("notif")]
