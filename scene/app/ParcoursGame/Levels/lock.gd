@@ -33,6 +33,9 @@ func combinaison_draw(DashDot : Area2D) -> void:
 			hide()
 			Global.GameManager.notif.new_notif("Vous n'ête plus seul dans cet ordinateur ...", 4)
 			SoundGlobal.jouer(rugissement)
+			%GPUParticles2D.emitting = true
+			await get_tree().create_timer(5).timeout
+			get_parent().get_parent().queue_free()
 		error = false
 		code_nb = 0
 		await get_tree().create_timer(2).timeout

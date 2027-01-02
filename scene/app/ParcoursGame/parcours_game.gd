@@ -1,4 +1,4 @@
-extends Node
+extends Node2D
 
 @export var icon : Texture2D
 @export var LEVEL : Array[String]
