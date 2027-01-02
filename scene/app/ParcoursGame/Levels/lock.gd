@@ -1,17 +1,13 @@
 extends Node2D
 
 @export var line : Line2D
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
+@export var rugissement : AudioStreamMP3
+@export var rumbling : AudioStreamMP3
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
 var error = false
 var code_nb := 0
+
 func combinaison_draw(DashDot : Area2D) -> void:
 	var point : Vector2 = line.to_local(DashDot.global_position)
 	if line.points.has(point):
@@ -23,12 +19,24 @@ func combinaison_draw(DashDot : Area2D) -> void:
 		error = true
 	if line.points.size() == 7:
 		if not error:
+			for i in get_children():
+				if i is Area2D:
+					i.queue_free()
+			SoundGlobal.jouer(rumbling)
 			%AnimationPlayer.play("Unlock")
+			get_viewport().get_camera_2d()._zoom(Vector2(1.4,1.4), 5)
+			get_viewport().get_camera_2d().shake(10, 1000)
 			await get_tree().create_timer(2).timeout
-			queue_free()
+			var tween : Tween = create_tween().set_ease(Tween.EASE_OUT)
+			tween.tween_property(self, "modulate", Color(1.0, 1.0, 1.0, 0.0), 3)
+			await tween.finished
+			hide()
+			Global.GameManager.notif.new_notif("Vous n'ête plus seul dans cet ordinateur ...", 4)
+			SoundGlobal.jouer(rugissement)
 		error = false
 		code_nb = 0
 		await get_tree().create_timer(2).timeout
-
-
 		line.points = []
+		for i in get_children():
+			if i is Area2D:
+				i.cercle.modulate = Color(3.266, 0.0, 3.07, 1.0)

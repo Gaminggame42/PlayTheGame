@@ -1,5 +1,23 @@
 [gd_scene format=3 uid="uid://sj1p3nr774mu"]
 
+[sub_resource type="Shader" id="Shader_q05t1"]
+code = "shader_type canvas_item;
+
+void vertex() {
+	VERTEX.y += 7.0*sin(TIME + VERTEX.x * 0.02);
+}
+
+
+
+//void light() {
+//	// Called for every pixel for every light affecting the CanvasItem.
+//	// Uncomment to replace the default light processing function with this one.
+//}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6a4vh"]
+shader = SubResource("Shader_q05t1")
+
 [sub_resource type="Curve" id="Curve_q05t1"]
 _data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.38658142, 0.6276596), 0.7204799, 0.7204799, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
 point_count = 3
@@ -8,9 +26,32 @@ point_count = 3
 offsets = PackedFloat32Array(0.4, 0.6638298, 0.85531914)
 colors = PackedColorArray(0.15947366, 2.0038323, 0.27426776, 1, 0.82047653, 4.653147, 0.96048284, 1, 0, 2.1541245, 1.9722145, 1)
 
+[sub_resource type="Gradient" id="Gradient_6a4vh"]
+offsets = PackedFloat32Array(0, 0.8896104)
+colors = PackedColorArray(0, 0, 0, 0, 1, 1, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_q05t1"]
+noise_type = 2
+frequency = 0.0008
+fractal_type = 2
+fractal_gain = 2.565
+cellular_distance_function = 1
+cellular_return_type = 4
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_6a4vh"]
+noise = SubResource("FastNoiseLite_q05t1")
+color_ramp = SubResource("Gradient_6a4vh")
+seamless = true
+
 [node name="Line2D" type="Line2D" unique_id=1655664931]
-width = 34.84
+material = SubResource("ShaderMaterial_6a4vh")
+width = 49.365
 width_curve = SubResource("Curve_q05t1")
 default_color = Color(0, 11.920196, 9.545784, 1)
 gradient = SubResource("Gradient_q05t1")
+texture = SubResource("NoiseTexture2D_6a4vh")
 texture_mode = 2
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+round_precision = 14

@@ -7,7 +7,10 @@
 [ext_resource type="PackedScene" uid="uid://ubtepfyeh4k6" path="res://scene/app/ParcoursGame/Levels/parcours_player.tscn" id="3_wllw5"]
 [ext_resource type="PackedScene" uid="uid://qb4car4c0bvl" path="res://scene/app/ParcoursGame/Levels/dash_dot.tscn" id="4_sbvyc"]
 [ext_resource type="Texture2D" uid="uid://bn60jxvjajt4j" path="res://assets/art/porte1.png" id="4_v4vic"]
+[ext_resource type="Script" uid="uid://crt3gd1ouvo1m" path="res://scene/app/ParcoursGame/Levels/camera_2d.gd" id="5_35yqp"]
 [ext_resource type="Script" uid="uid://f76785ny2nrn" path="res://scene/app/ParcoursGame/Levels/lock.gd" id="7_xbdk0"]
+[ext_resource type="AudioStream" uid="uid://8urk2xe6oo0i" path="res://Sound/Dragon.mp3" id="9_uu7ek"]
+[ext_resource type="AudioStream" uid="uid://t4vp4rrajcjv" path="res://Sound/Rumbling.mp3" id="10_272ov"]
 
 [sub_resource type="Animation" id="Animation_sbvyc"]
 length = 0.001
@@ -229,6 +232,13 @@ unique_name_in_owner = true
 libraries/ = SubResource("AnimationLibrary_35yqp")
 script = SubResource("GDScript_7y3bw")
 
+[node name="Camera2D" type="Camera2D" parent="Door" unique_id=352365216]
+unique_name_in_owner = true
+scale = Vector2(1.38, 1.38)
+position_smoothing_enabled = true
+position_smoothing_speed = 0.75
+script = ExtResource("5_35yqp")
+
 [node name="TileMapLayer" parent="." unique_id=1966182018 instance=ExtResource("1_m2ehg")]
 position = Vector2(46.999996, 502)
 tile_map_data = PackedByteArray("AAAAAAEAAAABAAAAAAABAAEAAAABAAAAAAACAAEAAAABAAAAAAD//wEAAAABAAAAAAADAAEAAAABAAAAAAD//wIAAAAAAAAAAAAAAAIAAAAAAAAAAAABAAIAAAAAAAAAAAACAAIAAAAAAAAAAAADAAIAAAAAAAAAAAD//wMAAAAAAAAAAAAAAAMAAAAAAAAAAAABAAMAAAAAAAAAAAACAAMAAAAAAAAAAAADAAMAAAAAAAAAAAAGAAMAAAAAAAAAAAAGAAIAAAAAAAAAAAAGAAEAAAABAAAAAAAHAAEAAAABAAAAAAAHAAIAAAAAAAAAAAAHAAMAAAAAAAAAAAALAAEAAAABAAAAAAAKAAEAAAABAAAAAAAKAAIAAAAAAAAAAAALAAIAAAAAAAAAAAALAAMAAAAAAAAAAAAKAAMAAAAAAAAAAAAOAAEAAAABAAAAAAAOAAIAAAAAAAAAAAAOAAMAAAAAAAAAAAAPAAMAAAAAAAAAAAAQAAMAAAAAAAAAAAARAAMAAAAAAAAAAAASAAMAAAAAAAAAAAATAAMAAAAAAAAAAAAUAAMAAAAAAAAAAAAUAAIAAAAAAAAAAAAUAAEAAAABAAAAAAATAAEAAAABAAAAAAASAAEAAAABAAAAAAARAAEAAAABAAAAAAAQAAEAAAABAAAAAAAPAAEAAAABAAAAAAAPAAIAAAAAAAAAAAAQAAIAAAAAAAAAAAARAAIAAAAAAAAAAAASAAIAAAAAAAAAAAATAAIAAAAAAAAAAAAEAAEAAAABAAAAAAAFAAEAAAABAAAAAAAIAAEAAAABAAAAAAAJAAIAAAAAAAAAAAAMAAEAAAABAAAAAAANAAEAAAABAAAAAAAJAAEAAAABAAAAAAAEAAMAAAAAAAAAAAAFAAIAAAAAAAAAAAAIAAIAAAAAAAAAAAAMAAIAAAAAAAAAAAANAAIAAAAAAAAAAAD+/wIAAAAAAAAAAAD+/wMAAAAAAAAAAAAEAAIAAAAAAAAAAAAFAAMAAAAAAAAAAAAIAAMAAAAAAAAAAAAJAAMAAAAAAAAAAAAMAAMAAAAAAAAAAAANAAMAAAAAAAAAAAAVAAIAAAAAAAAAAAAVAAMAAAAAAAAAAAAWAAIAAAAAAAAAAAAWAAMAAAAAAAAAAAD+/wEAAAABAAAAAAAVAAEAAAABAAAAAAAWAAEAAAABAAAAAAA=")
@@ -240,6 +250,8 @@ tile_map = NodePath("../TileMapLayer")
 [node name="Lock" type="Node2D" parent="." unique_id=128422690 node_paths=PackedStringArray("line")]
 script = ExtResource("7_xbdk0")
 line = NodePath("Line2D")
+rugissement = ExtResource("9_uu7ek")
+rumbling = ExtResource("10_272ov")
 
 [node name="Line2D" type="Line2D" parent="Lock" unique_id=1776519200]
 position = Vector2(554, 347)

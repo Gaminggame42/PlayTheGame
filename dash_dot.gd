@@ -20,6 +20,7 @@ func _on_body_entered(body: Node2D) -> void:
 			tween.kill()
 		if code:
 			get_parent().combinaison_draw(self)
+			cercle.modulate = Color(0.162, 0.646, 0.0, 1.0)
 		use = true
 		SoundGlobal.jouer(sound, 0, randf_range(0.8, 1.3))
 		body.jump()

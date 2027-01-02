@@ -2,6 +2,7 @@ extends Node
 
 @onready var BarreTache = %BarreTache
 @export var start : AudioStreamMP3
+@export var notif : Panel
 
 func _ready() -> void:
 	SoundGlobal.jouer(start)

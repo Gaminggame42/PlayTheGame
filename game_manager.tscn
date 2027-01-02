@@ -7,6 +7,9 @@
 [ext_resource type="Texture2D" uid="uid://dpmrqnnq73mbf" path="res://scene/Batterie/art/battery_full.svg" id="2_smx3j"]
 [ext_resource type="Script" uid="uid://carif5trgsl8l" path="res://scene/Bureau/Script/barre_tache.gd" id="5_shwjl"]
 [ext_resource type="PackedScene" uid="uid://caujb5iiwjxlf" path="res://scene/Bureau/Fenetre.tscn" id="6_shwjl"]
+[ext_resource type="Script" uid="uid://yxv81ihvlmbp" path="res://notification_center.gd" id="8_gth8u"]
+[ext_resource type="Texture2D" uid="uid://dgng3rnm8uplg" path="res://addons/at-icons/node/comedy_mask.svg" id="9_dq8jp"]
+[ext_resource type="AudioStream" uid="uid://cmuisqawuu464" path="res://Sound/Notification.mp3" id="9_yawsv"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o2178"]
 content_margin_left = 2.0
@@ -32,9 +35,19 @@ fill_to = Vector2(0.0959596, 1)
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rrswh"]
 texture = SubResource("GradientTexture2D_67rph")
 
-[node name="GameManager" type="Node" unique_id=407616275]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hafrb"]
+bg_color = Color(2.117753e-06, 0.5915526, 0.37972912, 1)
+border_width_left = 5
+border_width_top = 4
+border_width_bottom = 4
+
+[sub_resource type="LabelSettings" id="LabelSettings_ovuml"]
+font_size = 12
+
+[node name="GameManager" type="Node" unique_id=407616275 node_paths=PackedStringArray("notif")]
 script = ExtResource("1_vk86k")
 start = ExtResource("2_eakoi")
+notif = NodePath("Ui/NotificationCenter")
 
 [node name="Bureau" parent="." unique_id=1904810111 instance=ExtResource("1_70yv6")]
 
@@ -117,6 +130,45 @@ text = "Hide Task Bar"
 offset_right = 8.0
 offset_bottom = 8.0
 text = "Quit Game"
+
+[node name="NotificationCenter" type="Panel" parent="Ui" unique_id=1549105349]
+visible = false
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -187.71002
+offset_top = 61.0
+offset_right = 1.2890625
+offset_bottom = 129.0
+grow_horizontal = 0
+size_flags_horizontal = 8
+theme_override_styles/panel = SubResource("StyleBoxFlat_hafrb")
+script = ExtResource("8_gth8u")
+notif = ExtResource("9_yawsv")
+
+[node name="MarginContainer" type="MarginContainer" parent="Ui/NotificationCenter" unique_id=868084871]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 6.0
+offset_right = 240.0
+offset_bottom = 62.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Ui/NotificationCenter/MarginContainer" unique_id=1037773155]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="Ui/NotificationCenter/MarginContainer/HBoxContainer" unique_id=839808971]
+layout_mode = 2
+texture = ExtResource("9_dq8jp")
+expand_mode = 3
+
+[node name="Label" type="Label" parent="Ui/NotificationCenter/MarginContainer/HBoxContainer" unique_id=1976340361]
+custom_minimum_size = Vector2(116.935, 53.61)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Tu n'es pas seul
+ sur cet ordinateur"
+label_settings = SubResource("LabelSettings_ovuml")
+text_overrun_behavior = 2
 
 [connection signal="child_entered_tree" from="." to="." method="_on_child_entered_tree"]
 [connection signal="child_exiting_tree" from="." to="." method="_on_child_exiting_tree"]
